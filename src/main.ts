@@ -14,6 +14,10 @@ interface TabDef {
   id: string;
   emoji: string;
   label: string;
+  tooltip: string;
+  tooltipBg: string;
+  tooltipBorder: string;
+  tooltipText: string;
   activeClass: string;
   idleClass: string;
   cardBorderClass: string;
@@ -25,6 +29,10 @@ const TABS: TabDef[] = [
     id: 'cutout',
     emoji: '✨',
     label: 'Sprite Cutout',
+    tooltip: 'Remove image backgrounds & resize sprites for Scratch!',
+    tooltipBg: '#EEF6FF',
+    tooltipBorder: '#4C97FF',
+    tooltipText: '#1E4E8C',
     activeClass: 'bg-[#4C97FF] text-white border-[#3373CC] shadow-md shadow-[#4C97FF]/30',
     idleClass: 'bg-white text-slate-700 border-[#C7E0FF] hover:bg-[#EEF6FF] hover:text-[#2B6CB0]',
     cardBorderClass: 'border-[#B8D8FF]',
@@ -34,6 +42,10 @@ const TABS: TabDef[] = [
     id: 'sfx',
     emoji: '🎵',
     label: '8-bit Sounds',
+    tooltip: 'Make retro game sounds like coin, jump & laser!',
+    tooltipBg: '#F5F0FF',
+    tooltipBorder: '#9966FF',
+    tooltipText: '#5528B8',
     activeClass: 'bg-[#9966FF] text-white border-[#774DCB] shadow-md shadow-[#9966FF]/30',
     idleClass: 'bg-white text-slate-700 border-[#DECFFF] hover:bg-[#F5F0FF] hover:text-[#6B3FD9]',
     cardBorderClass: 'border-[#D5C0FF]',
@@ -43,6 +55,10 @@ const TABS: TabDef[] = [
     id: 'arttext',
     emoji: '🎨',
     label: 'Game Title',
+    tooltip: 'Create colorful 3D text for game titles & buttons!',
+    tooltipBg: '#FFF8EB',
+    tooltipBorder: '#FFAB19',
+    tooltipText: '#945600',
     activeClass: 'bg-[#FFAB19] text-white border-[#CF8B17] shadow-md shadow-[#FFAB19]/30',
     idleClass: 'bg-white text-slate-700 border-[#FFE0A3] hover:bg-[#FFF8EB] hover:text-[#B86E00]',
     cardBorderClass: 'border-[#FFD98A]',
@@ -52,6 +68,10 @@ const TABS: TabDef[] = [
     id: 'sheet',
     emoji: '✂️',
     label: 'Sprite Cutter',
+    tooltip: 'Slice one big sprite sheet into animation frames!',
+    tooltipBg: '#ECFCF6',
+    tooltipBorder: '#0FBD8C',
+    tooltipText: '#066649',
     activeClass: 'bg-[#0FBD8C] text-white border-[#0B8E69] shadow-md shadow-[#0FBD8C]/30',
     idleClass: 'bg-white text-slate-700 border-[#B7F2DF] hover:bg-[#ECFCF6] hover:text-[#087F5B]',
     cardBorderClass: 'border-[#A7EDD6]',
@@ -61,6 +81,10 @@ const TABS: TabDef[] = [
     id: 'audio',
     emoji: '🎧',
     label: 'Trim Music',
+    tooltip: "Cut your music & keep it under Scratch's 10 MB limit!",
+    tooltipBg: '#FFF0F3',
+    tooltipBorder: '#FF6680',
+    tooltipText: '#A6233D',
     activeClass: 'bg-[#FF6680] text-white border-[#D94B64] shadow-md shadow-[#FF6680]/30',
     idleClass: 'bg-white text-slate-700 border-[#FFCCD6] hover:bg-[#FFF0F3] hover:text-[#C83752]',
     cardBorderClass: 'border-[#FFC0CC]',
@@ -156,8 +180,72 @@ function mountApp(): void {
   const workspaceCard = document.getElementById('mainWorkspaceCard') as HTMLDivElement;
   const tabButtons = root.querySelectorAll<HTMLButtonElement>('[data-tab-btn]');
 
+  // Floating custom hover tooltip mounted on body so it is never clipped by parent overflow
+  // and always stays safely inside the viewport edges.
+  const tooltipEl = document.createElement('div');
+  tooltipEl.id = 'tabHoverTooltip';
+  tooltipEl.setAttribute('role', 'tooltip');
+  tooltipEl.setAttribute('aria-hidden', 'true');
+  tooltipEl.className = 'tab-tooltip';
+  tooltipEl.innerHTML = `
+    <span class="tab-tooltip-arrow" aria-hidden="true"></span>
+    <span class="tab-tooltip-text"></span>
+  `;
+  document.body.appendChild(tooltipEl);
+
+  const tooltipArrow = tooltipEl.querySelector('.tab-tooltip-arrow') as HTMLSpanElement;
+  const tooltipText = tooltipEl.querySelector('.tab-tooltip-text') as HTMLSpanElement;
+
+  function hideTooltip(): void {
+    tooltipEl.classList.remove('is-visible');
+    tooltipEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function showTooltip(btn: HTMLButtonElement, tab: TabDef): void {
+    tooltipText.textContent = tab.tooltip;
+    tooltipEl.style.backgroundColor = tab.tooltipBg;
+    tooltipEl.style.borderColor = tab.tooltipBorder;
+    tooltipEl.style.color = tab.tooltipText;
+    tooltipArrow.style.backgroundColor = tab.tooltipBg;
+    tooltipArrow.style.borderColor = tab.tooltipBorder;
+
+    // Position right below the hovered tab while clamping within horizontal viewport bounds
+    const btnRect = btn.getBoundingClientRect();
+    const tipWidth = tooltipEl.offsetWidth || 240;
+    const edgeMargin = 12;
+    const btnCenterX = btnRect.left + btnRect.width / 2;
+
+    let left = btnCenterX - tipWidth / 2;
+    left = Math.max(edgeMargin, Math.min(left, window.innerWidth - tipWidth - edgeMargin));
+
+    const top = btnRect.bottom + 11;
+    const arrowLeft = Math.max(20, Math.min(tipWidth - 20, btnCenterX - left));
+
+    tooltipEl.style.left = `${Math.round(left)}px`;
+    tooltipEl.style.top = `${Math.round(top)}px`;
+    tooltipArrow.style.left = `${Math.round(arrowLeft)}px`;
+
+    tooltipEl.setAttribute('aria-hidden', 'false');
+    tooltipEl.classList.add('is-visible');
+  }
+
+  window.addEventListener('scroll', hideTooltip, { passive: true });
+  window.addEventListener('resize', hideTooltip, { passive: true });
+
   tabButtons.forEach((btn) => {
+    const tabDef = TABS.find((t) => t.id === btn.dataset.tabBtn);
+    if (tabDef) {
+      btn.setAttribute('aria-describedby', 'tabHoverTooltip');
+      btn.addEventListener('mouseenter', () => showTooltip(btn, tabDef));
+      btn.addEventListener('mouseleave', hideTooltip);
+      btn.addEventListener('blur', hideTooltip);
+      btn.addEventListener('focus', () => {
+        if (btn.matches(':focus-visible')) showTooltip(btn, tabDef);
+      });
+    }
+
     btn.addEventListener('click', () => {
+      hideTooltip();
       const targetId = btn.dataset.tabBtn!;
       const activeTab = TABS.find((t) => t.id === targetId);
       if (!activeTab) return;
