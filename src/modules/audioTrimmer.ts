@@ -1,6 +1,6 @@
 /**
  * Module 05: Audio Trimmer & MP3 Compressor (Berry Pink #FF6680 theme)
- * - Decodes local MP3 / WAV / M4A / OGG files with Web Audio API
+ * - Decodes local audio (MP3 / WAV / M4A / OGG) and extracts audio from videos (MP4 / WebM / MOV) via Web Audio API
  * - Cheerful pink waveform visualizer + clip preview
  * - Encodes to MP3 locally with @breezystack/lamejs at 128 kbps
  * - Auto-steps down to 96 kbps or 64 kbps whenever size exceeds 9.5 MB (Scratch 10 MB red line)
@@ -27,11 +27,11 @@ export function renderAudioTrimmerPanel(): string {
           </span>
           <h2 class="mt-2 text-2xl font-extrabold text-slate-900">Trim Music &amp; Make Safe MP3</h2>
           <p class="mt-1 text-sm font-medium text-slate-600">
-            Cut your favorite song clip and shrink it safely under 10 MB so your Scratch project always saves!
+            Upload a song or an MP4/WebM/MOV video—we automatically extract the audio, trim your clip, and keep it safely under 10 MB for Scratch!
           </p>
         </div>
         <div class="flex flex-wrap gap-2 text-xs font-extrabold">
-          <span class="rounded-full border-2 border-[#FFCCD6] bg-white px-3 py-1.5 text-[#C83752]">🎵 MP3 / WAV / M4A / OGG</span>
+          <span class="rounded-full border-2 border-[#FFCCD6] bg-white px-3 py-1.5 text-[#C83752]">🎵 Audio &amp; MP4 / WebM / MOV</span>
           <span class="rounded-full border-2 border-[#B7F2DF] bg-white px-3 py-1.5 text-[#087F5B]">✅ Always Under 10 MB</span>
         </div>
       </div>
@@ -41,14 +41,17 @@ export function renderAudioTrimmerPanel(): string {
         <div class="space-y-4 lg:col-span-5">
           <div class="rounded-3xl border-2 border-[#FFCCD6] bg-white p-4 shadow-xs">
             <label for="audioLocalFile" class="mb-2 block text-sm font-extrabold text-slate-800">
-              1️⃣ Pick a Song From Your Computer
+              1️⃣ Pick an Audio or Video File
             </label>
             <input
               type="file"
               id="audioLocalFile"
-              accept="audio/*,.mp3,.wav,.m4a,.ogg"
+              accept="audio/*,video/mp4,video/webm,video/quicktime"
               class="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#FFC0CC] bg-[#FFF7F9] px-3 py-2.5 text-sm font-semibold text-slate-700 file:mr-3 file:cursor-pointer file:rounded-xl file:border-0 file:bg-[#FF6680] file:px-4 file:py-2 file:text-xs file:font-extrabold file:text-white hover:border-[#FF6680]"
             />
+            <p class="mt-2 text-xs font-semibold text-slate-500">
+              🎬 Supports MP4, WebM &amp; MOV videos—we'll pull out the sound and turn it into a Scratch MP3 automatically!
+            </p>
           </div>
 
           <div class="space-y-3 rounded-3xl border-2 border-[#FFCCD6] bg-white p-4 shadow-xs">
@@ -119,7 +122,7 @@ export function renderAudioTrimmerPanel(): string {
           </div>
 
           <p id="audioStatus" class="rounded-2xl border border-[#FFCCD6] bg-white px-4 py-2.5 text-sm font-semibold text-slate-600">
-            👆 Choose an MP3, WAV, M4A, or OGG file to start!
+            👆 Choose an audio file (MP3, WAV, M4A, OGG) or a video (MP4, WebM, MOV) to start!
           </p>
         </div>
 
@@ -383,7 +386,10 @@ export function initAudioTrimmer(): void {
     const file = fileInput.files?.[0];
     if (!file) return;
 
-    statusText.textContent = `🎵 Loading "${file.name}"...`;
+    const isVideo = file.type.startsWith('video/') || /\.(mp4|webm|mov)$/i.test(file.name);
+    statusText.textContent = isVideo
+      ? `🎬 Extracting audio from video "${file.name}"...`
+      : `🎵 Loading "${file.name}"...`;
     btnPreview.disabled = true;
     btnEncode.disabled = true;
 
@@ -401,12 +407,14 @@ export function initAudioTrimmer(): void {
       btnPreview.disabled = false;
       btnEncode.disabled = false;
       refreshClipSummary();
-      statusText.textContent = `🎉 Loaded "${file.name}"! Set start & end times, then click "Trim & Save MP3".`;
+      statusText.textContent = isVideo
+        ? `🎉 Extracted audio from "${file.name}"! Set start & end times, then click "Trim & Save MP3".`
+        : `🎉 Loaded "${file.name}"! Set start & end times, then click "Trim & Save MP3".`;
     } catch (err) {
       decodedBuffer = null;
-      fileTelemetry.textContent = 'Could not read song';
+      fileTelemetry.textContent = 'Could not read audio';
       const message = err instanceof Error ? err.message : String(err);
-      statusText.textContent = `Oops! Could not open this audio file: ${message}`;
+      statusText.textContent = `Oops! Could not extract audio from this file. Make sure your video has sound (MP4/WebM/MOV) or try an MP3/WAV file. (${message})`;
       drawAudioWaveform();
     }
   });

@@ -21,7 +21,7 @@ A **100% client-side, zero-ad** static web application designed for **Scratch 3.
    - Live red grid preview by columns and rows, frame size telemetry, individual PNG downloads, and one-click **ZIP archive** export via `JSZip`.
 
 5. **05 · Audio Trimmer & MP3 Compressor**
-   - Pure local audio processing (`MP3`, `WAV`, `M4A`, `OGG`) decoded and trimmed via Web Audio API with a visual trim waveform and audio preview.
+   - Pure local audio & video processing (`MP3`, `WAV`, `M4A`, `OGG`, plus `MP4`, `WebM`, `MOV` video audio extraction) decoded and trimmed via Web Audio API with a visual trim waveform and audio preview.
    - Encodes in-browser to **128 kbps MP3** via `@breezystack/lamejs`, automatically stepping down to **96 kbps** or **64 kbps** if the output exceeds **9.5 MB** so projects always stay safely under Scratch's 10 MB per-asset limit.
 
 ## Tech Stack
