@@ -1,5 +1,5 @@
 /**
- * Scratch Studio Helper - Minimalist Tech Client-Side App Shell
+ * Scratch Studio Helper - Playful Kid-Friendly Scratch-Block App Shell
  * Mounts all five zero-backend Scratch 3.0 asset preparation modules.
  */
 
@@ -12,17 +12,60 @@ import { initAudioTrimmer, renderAudioTrimmerPanel } from './modules/audioTrimme
 
 interface TabDef {
   id: string;
-  code: string;
+  emoji: string;
   label: string;
+  activeClass: string;
+  idleClass: string;
+  cardBorderClass: string;
   render: () => string;
 }
 
 const TABS: TabDef[] = [
-  { id: 'cutout', code: '01', label: 'Sprite Cutout', render: renderSpriteCutoutPanel },
-  { id: 'sfx', code: '02', label: '8-bit SFX', render: renderSfxGeneratorPanel },
-  { id: 'arttext', code: '03', label: 'Game Art Text', render: renderArtTextPanel },
-  { id: 'sheet', code: '04', label: 'Sheet Cutter', render: renderSpriteSheetPanel },
-  { id: 'audio', code: '05', label: 'Audio MP3', render: renderAudioTrimmerPanel },
+  {
+    id: 'cutout',
+    emoji: '✨',
+    label: 'Sprite Cutout',
+    activeClass: 'bg-[#4C97FF] text-white border-[#3373CC] shadow-md shadow-[#4C97FF]/30',
+    idleClass: 'bg-white text-slate-700 border-[#C7E0FF] hover:bg-[#EEF6FF] hover:text-[#2B6CB0]',
+    cardBorderClass: 'border-[#B8D8FF]',
+    render: renderSpriteCutoutPanel,
+  },
+  {
+    id: 'sfx',
+    emoji: '🎵',
+    label: '8-bit Sounds',
+    activeClass: 'bg-[#9966FF] text-white border-[#774DCB] shadow-md shadow-[#9966FF]/30',
+    idleClass: 'bg-white text-slate-700 border-[#DECFFF] hover:bg-[#F5F0FF] hover:text-[#6B3FD9]',
+    cardBorderClass: 'border-[#D5C0FF]',
+    render: renderSfxGeneratorPanel,
+  },
+  {
+    id: 'arttext',
+    emoji: '🎨',
+    label: 'Game Title',
+    activeClass: 'bg-[#FFAB19] text-white border-[#CF8B17] shadow-md shadow-[#FFAB19]/30',
+    idleClass: 'bg-white text-slate-700 border-[#FFE0A3] hover:bg-[#FFF8EB] hover:text-[#B86E00]',
+    cardBorderClass: 'border-[#FFD98A]',
+    render: renderArtTextPanel,
+  },
+  {
+    id: 'sheet',
+    emoji: '✂️',
+    label: 'Sprite Cutter',
+    activeClass: 'bg-[#0FBD8C] text-white border-[#0B8E69] shadow-md shadow-[#0FBD8C]/30',
+    idleClass: 'bg-white text-slate-700 border-[#B7F2DF] hover:bg-[#ECFCF6] hover:text-[#087F5B]',
+    cardBorderClass: 'border-[#A7EDD6]',
+    render: renderSpriteSheetPanel,
+  },
+  {
+    id: 'audio',
+    emoji: '🎧',
+    label: 'Trim Music',
+    activeClass: 'bg-[#FF6680] text-white border-[#D94B64] shadow-md shadow-[#FF6680]/30',
+    idleClass: 'bg-white text-slate-700 border-[#FFCCD6] hover:bg-[#FFF0F3] hover:text-[#C83752]',
+    cardBorderClass: 'border-[#FFC0CC]',
+    render: renderAudioTrimmerPanel,
+  },
 ];
 
 function mountApp(): void {
@@ -30,65 +73,55 @@ function mountApp(): void {
   if (!root) return;
 
   root.innerHTML = `
-    <header class="sticky top-0 z-30 border-b border-slate-200/90 bg-white/90 backdrop-blur-md">
+    <header class="sticky top-0 z-30 border-b-2 border-[#D6E8FF] bg-white/95 backdrop-blur-md">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-        <div class="flex items-center gap-3">
-          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-950 text-cyan-400 shadow-xs ring-1 ring-indigo-500/30">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="8" height="8" rx="2"></rect>
-              <rect x="13" y="3" width="8" height="8" rx="2"></rect>
-              <rect x="3" y="13" width="8" height="8" rx="2"></rect>
-              <path d="M17 13v8M13 17h8"></path>
-            </svg>
+        <div class="flex items-center gap-3.5">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl border-b-4 border-[#3373CC] bg-[#4C97FF] text-2xl shadow-sm">
+            <span aria-hidden="true">🧩</span>
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">Scratch Studio Helper</h1>
-              <span class="hidden rounded-md border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-indigo-700 sm:inline-block">
-                v2.0 WEB
-              </span>
-            </div>
-            <p class="text-xs text-slate-500">Zero-ad Scratch 3.0 asset workbench running 100% locally in your browser</p>
+            <h1 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+              Scratch Studio Helper
+            </h1>
+            <p class="text-sm font-medium text-slate-500">
+              Make cool sprites, retro sounds &amp; music for your Scratch games!
+            </p>
           </div>
         </div>
 
-        <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-[11px] font-medium text-slate-700">
-          <span class="relative flex h-2 w-2">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-cyan-500"></span>
-          </span>
-          <span>CLIENT-SIDE &middot; PRIVATE</span>
+        <div class="inline-flex items-center gap-2 rounded-full border-2 border-[#B7F2DF] bg-[#ECFCF6] px-4 py-1.5 text-xs font-bold text-[#087F5B] sm:text-sm">
+          <span aria-hidden="true">🛡️</span>
+          <span>Safe &amp; Ad-Free &middot; Works Offline</span>
         </div>
       </div>
     </header>
 
-    <main class="tech-grid-bg flex-1">
+    <main class="playful-bg flex-1">
       <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-        <!-- Minimalist Tech Module Navigation -->
+        <!-- Playful Scratch-Block Capsule Navigation -->
         <nav
-          aria-label="Asset tool modules"
-          class="mb-6 grid grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xs sm:grid-cols-5"
+          aria-label="Scratch toolkit tabs"
+          class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-5"
         >
           ${TABS.map(
             (tab, index) => `
               <button
                 type="button"
                 data-tab-btn="${tab.id}"
-                class="${
-                  index === 0
-                    ? 'bg-slate-950 text-white shadow-xs'
-                    : 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                } flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition sm:text-sm"
+                class="btn-3d border-2 px-3 py-3 text-sm sm:text-base ${index === 0 ? tab.activeClass : tab.idleClass}"
               >
-                <span class="font-mono text-[11px] ${index === 0 ? 'text-cyan-400' : 'text-slate-400'}" data-tab-code="${tab.id}">${tab.code}</span>
+                <span class="text-lg leading-none" aria-hidden="true">${tab.emoji}</span>
                 <span>${tab.label}</span>
               </button>
             `,
           ).join('')}
         </nav>
 
-        <!-- Active Module Panels -->
-        <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-7">
+        <!-- Main Workspace Card -->
+        <div
+          id="mainWorkspaceCard"
+          class="rounded-3xl border-2 ${TABS[0].cardBorderClass} bg-[#FFFDF7] p-5 shadow-md shadow-sky-900/5 transition-colors sm:p-8"
+        >
           ${TABS.map(
             (tab, index) => `
               <section id="panel-${tab.id}" class="${index === 0 ? 'block' : 'hidden'}">
@@ -100,37 +133,44 @@ function mountApp(): void {
       </div>
     </main>
 
-    <footer class="border-t border-slate-200/90 bg-white">
+    <footer class="border-t-2 border-[#D6E8FF] bg-white">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-        <div class="text-xs text-slate-500">
-          Scratch Studio Helper &middot; Built for students &middot; Zero ads, zero uploads to external servers
+        <div class="text-sm font-semibold text-slate-500">
+          🚀 Scratch Studio Helper &middot; Made for young Scratch creators &middot; No ads, ever!
         </div>
-        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-600">
-          <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5">STAGE 480&times;360</span>
-          <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5">HD BITMAP 960&times;720</span>
-          <span class="rounded border border-rose-200 bg-rose-50 px-2 py-0.5 text-rose-700">ASSET LIMIT 10 MB</span>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold sm:text-sm">
+          <span class="rounded-full border-2 border-[#B8D8FF] bg-[#EEF6FF] px-3 py-1 text-[#2B6CB0]">
+            📐 Stage: 480&times;360
+          </span>
+          <span class="rounded-full border-2 border-[#FFE0A3] bg-[#FFF8EB] px-3 py-1 text-[#B86E00]">
+            🖼️ HD Sprite: 960&times;720
+          </span>
+          <span class="rounded-full border-2 border-[#FFCCD6] bg-[#FFF0F3] px-3 py-1 text-[#C83752]">
+            📦 Max Size: 10 MB
+          </span>
         </div>
       </div>
     </footer>
   `;
 
-  // Wire tab switching
+  const workspaceCard = document.getElementById('mainWorkspaceCard') as HTMLDivElement;
   const tabButtons = root.querySelectorAll<HTMLButtonElement>('[data-tab-btn]');
+
   tabButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetId = btn.dataset.tabBtn!;
+      const activeTab = TABS.find((t) => t.id === targetId);
+      if (!activeTab) return;
+
       tabButtons.forEach((other) => {
-        const isActive = other.dataset.tabBtn === targetId;
-        other.className = `${
-          isActive
-            ? 'bg-slate-950 text-white shadow-xs'
-            : 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-        } flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition sm:text-sm`;
-        const codeEl = other.querySelector<HTMLSpanElement>('[data-tab-code]');
-        if (codeEl) {
-          codeEl.className = `font-mono text-[11px] ${isActive ? 'text-cyan-400' : 'text-slate-400'}`;
-        }
+        const otherDef = TABS.find((t) => t.id === other.dataset.tabBtn)!;
+        const isActive = otherDef.id === targetId;
+        other.className = `btn-3d border-2 px-3 py-3 text-sm sm:text-base ${
+          isActive ? otherDef.activeClass : otherDef.idleClass
+        }`;
       });
+
+      workspaceCard.className = `rounded-3xl border-2 ${activeTab.cardBorderClass} bg-[#FFFDF7] p-5 shadow-md shadow-sky-900/5 transition-colors sm:p-8`;
 
       TABS.forEach((tab) => {
         const panel = document.getElementById(`panel-${tab.id}`);

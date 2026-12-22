@@ -1,8 +1,8 @@
 /**
- * Module 02: 8-bit SFX Generator
+ * Module 02: 8-bit SFX Generator (Vibrant Purple #9966FF theme)
  * - Real-time Web Audio API synthesis (OfflineAudioContext @ 22.05 kHz)
- * - Six classic arcade presets with slight pitch jitter
- * - Live oscilloscope waveform display & 16-bit mono PCM WAV export
+ * - Six classic arcade presets with fun pitch variations
+ * - Bright lavender sound-wave canvas & 16-bit mono PCM WAV export
  */
 
 import { triggerBlobDownload } from '../utils/export';
@@ -29,118 +29,120 @@ const PRESETS: Record<string, SfxOptions> = {
 export function renderSfxGeneratorPanel(): string {
   return `
     <div class="flex flex-col gap-6">
-      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200/80 pb-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 rounded-3xl border-2 border-[#D5C0FF] bg-[#F5F0FF] px-5 py-4">
         <div>
-          <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">
-            <span class="h-1.5 w-1.5 rounded-full bg-cyan-500"></span>
-            Module 02 &middot; Web Audio Synth
-          </div>
-          <h2 class="mt-1 text-xl font-bold tracking-tight text-slate-900">8-bit SFX Generator</h2>
-          <p class="mt-1 text-sm text-slate-500">
-            Synthesize royalty-free retro arcade sounds in real time. Exports lightweight 16-bit mono WAV files that work great with Scratch's sound effects.
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-[#9966FF] px-3 py-1 text-xs font-extrabold text-white">
+            🎵 Retro Arcade Sound Maker
+          </span>
+          <h2 class="mt-2 text-2xl font-extrabold text-slate-900">8-bit Sound Effects</h2>
+          <p class="mt-1 text-sm font-medium text-slate-600">
+            Tap any arcade button to create awesome retro game sounds! Every click gives you a fresh new twist.
           </p>
         </div>
-        <div class="flex items-center gap-2 font-mono text-xs">
-          <span class="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-slate-600">22.05 kHz</span>
-          <span class="rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-indigo-700">16-BIT MONO WAV</span>
+        <div class="flex flex-wrap gap-2 text-xs font-extrabold">
+          <span class="rounded-full border-2 border-[#D5C0FF] bg-white px-3 py-1.5 text-[#6B3FD9]">🎮 100% Free to Use</span>
+          <span class="rounded-full border-2 border-[#B7F2DF] bg-white px-3 py-1.5 text-[#087F5B]">⚡ Tiny WAV File</span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <!-- Left Controls -->
         <div class="space-y-4 lg:col-span-5">
-          <div>
-            <label class="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-600">
-              1. Arcade Presets (Click to Preview &amp; Randomize)
+          <div class="rounded-3xl border-2 border-[#DECFFF] bg-white p-4 shadow-xs">
+            <label class="mb-3 block text-sm font-extrabold text-slate-800">
+              1️⃣ Tap a Sound Button!
             </label>
-            <div class="grid grid-cols-3 gap-2">
-              <button data-sfx-preset="coin" type="button" class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs font-bold text-amber-900 transition hover:bg-amber-100 active:scale-[0.98]">Coin</button>
-              <button data-sfx-preset="jump" type="button" class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2.5 text-xs font-bold text-indigo-900 transition hover:bg-indigo-100 active:scale-[0.98]">Jump</button>
-              <button data-sfx-preset="laser" type="button" class="rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2.5 text-xs font-bold text-cyan-900 transition hover:bg-cyan-100 active:scale-[0.98]">Laser</button>
-              <button data-sfx-preset="explosion" type="button" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-bold text-rose-900 transition hover:bg-rose-100 active:scale-[0.98]">Boom</button>
-              <button data-sfx-preset="hit" type="button" class="rounded-lg border border-slate-200 bg-slate-100 px-3 py-2.5 text-xs font-bold text-slate-800 transition hover:bg-slate-200 active:scale-[0.98]">Hit</button>
-              <button data-sfx-preset="powerup" type="button" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-bold text-emerald-900 transition hover:bg-emerald-100 active:scale-[0.98]">PowerUp</button>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button data-sfx-preset="coin" type="button" class="btn-3d border-[#CF8B17] bg-[#FFAB19] px-2 py-3 text-sm text-white">🪙 Coin</button>
+              <button data-sfx-preset="jump" type="button" class="btn-3d border-[#3373CC] bg-[#4C97FF] px-2 py-3 text-sm text-white">🦘 Jump</button>
+              <button data-sfx-preset="laser" type="button" class="btn-3d border-[#774DCB] bg-[#9966FF] px-2 py-3 text-sm text-white">⚡ Laser</button>
+              <button data-sfx-preset="explosion" type="button" class="btn-3d border-[#D94B64] bg-[#FF6680] px-2 py-3 text-sm text-white">💥 Boom</button>
+              <button data-sfx-preset="hit" type="button" class="btn-3d border-slate-400 bg-slate-500 px-2 py-3 text-sm text-white">💢 Hit</button>
+              <button data-sfx-preset="powerup" type="button" class="btn-3d border-[#0B8E69] bg-[#0FBD8C] px-2 py-3 text-sm text-white">⭐ PowerUp</button>
             </div>
           </div>
 
-          <div class="space-y-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <!-- Fun Sound Sliders -->
+          <div class="space-y-4 rounded-3xl border-2 border-[#DECFFF] bg-white p-4 shadow-xs">
             <div>
-              <label for="sfxWave" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
-                Waveform Type
+              <label for="sfxWave" class="mb-1.5 block text-sm font-extrabold text-slate-800">
+                2️⃣ Mix Your Own Sound
               </label>
-              <select id="sfxWave" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none">
-                <option value="square">Square (Classic 8-bit)</option>
-                <option value="sawtooth">Sawtooth (Crisp Synth)</option>
-                <option value="triangle">Triangle (Soft Chiptune)</option>
-                <option value="sine">Sine (Beep / Bubble)</option>
-                <option value="noise">White Noise (Explosion / Step)</option>
+              <select id="sfxWave" class="w-full rounded-2xl border-2 border-[#DECFFF] bg-[#FAF7FF] px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#9966FF] focus:outline-none">
+                <option value="square">👾 Classic 8-bit Beep (Square)</option>
+                <option value="sawtooth">⚡ Zappy Synth (Sawtooth)</option>
+                <option value="triangle">🎶 Soft Chiptune (Triangle)</option>
+                <option value="sine">🫧 Smooth Bubble (Sine)</option>
+                <option value="noise">💥 Boom &amp; Whoosh (Noise)</option>
               </select>
             </div>
 
             <div>
               <div class="mb-1.5 flex items-center justify-between">
-                <label for="sfxFreq" class="text-xs font-semibold uppercase tracking-wide text-slate-600">Start Pitch</label>
-                <span class="rounded bg-slate-900 px-2 py-0.5 font-mono text-xs text-cyan-300"><span id="sfxFreqVal">520</span> Hz</span>
+                <label for="sfxFreq" class="text-sm font-bold text-slate-700">Start Pitch</label>
+                <span class="rounded-full bg-[#9966FF] px-3 py-0.5 text-xs font-extrabold text-white"><span id="sfxFreqVal">520</span> Hz</span>
               </div>
-              <input type="range" id="sfxFreq" class="tech-slider" min="100" max="1600" value="520" />
+              <input type="range" id="sfxFreq" class="kid-slider" style="--slider-color: #9966FF" min="100" max="1600" value="520" />
             </div>
 
             <div>
               <div class="mb-1.5 flex items-center justify-between">
-                <label for="sfxEndFreq" class="text-xs font-semibold uppercase tracking-wide text-slate-600">End Pitch (Slide)</label>
-                <span class="rounded bg-slate-900 px-2 py-0.5 font-mono text-xs text-cyan-300"><span id="sfxEndFreqVal">980</span> Hz</span>
+                <label for="sfxEndFreq" class="text-sm font-bold text-slate-700">End Pitch (Slide)</label>
+                <span class="rounded-full bg-[#9966FF] px-3 py-0.5 text-xs font-extrabold text-white"><span id="sfxEndFreqVal">980</span> Hz</span>
               </div>
-              <input type="range" id="sfxEndFreq" class="tech-slider" min="40" max="2000" value="980" />
+              <input type="range" id="sfxEndFreq" class="kid-slider" style="--slider-color: #9966FF" min="40" max="2000" value="980" />
             </div>
 
             <div>
               <div class="mb-1.5 flex items-center justify-between">
-                <label for="sfxDur" class="text-xs font-semibold uppercase tracking-wide text-slate-600">Duration</label>
-                <span class="rounded bg-slate-900 px-2 py-0.5 font-mono text-xs text-cyan-300"><span id="sfxDurVal">0.25</span> s</span>
+                <label for="sfxDur" class="text-sm font-bold text-slate-700">How Long</label>
+                <span class="rounded-full bg-[#9966FF] px-3 py-0.5 text-xs font-extrabold text-white"><span id="sfxDurVal">0.25</span> sec</span>
               </div>
-              <input type="range" id="sfxDur" class="tech-slider" min="0.06" max="1.20" step="0.02" value="0.25" />
+              <input type="range" id="sfxDur" class="kid-slider" style="--slider-color: #9966FF" min="0.06" max="1.20" step="0.02" value="0.25" />
             </div>
           </div>
 
-          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <button
               id="btnPreviewSfx"
               type="button"
-              class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-700"
+              class="btn-3d border-[#774DCB] bg-[#9966FF] px-4 py-3 text-sm text-white"
             >
-              Preview Sound
+              🔊 Play Sound
             </button>
             <button
               id="btnExportSfx"
               type="button"
-              class="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
+              class="btn-3d border-[#0B8E69] bg-[#0FBD8C] px-4 py-3 text-sm text-white"
             >
-              Download WAV
+              ⬇️ Save WAV
             </button>
           </div>
         </div>
 
-        <!-- Right Oscilloscope Monitor -->
+        <!-- Right Playful Sound Wave Stage -->
         <div class="lg:col-span-7">
-          <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 p-5 shadow-sm">
-            <div class="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-              <span class="flex items-center gap-2 text-cyan-400">
-                <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
-                WAVEFORM MONITOR
+          <div class="overflow-hidden rounded-3xl border-2 border-[#D5C0FF] bg-white p-5 shadow-xs">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold">
+              <span class="flex items-center gap-2 text-[#6B3FD9]">
+                <span>〰️</span>
+                Sound Wave Preview
               </span>
-              <span id="sfxTelemetry" class="text-slate-400">IDLE &middot; CLICK ANY PRESET</span>
+              <span id="sfxTelemetry" class="rounded-full bg-[#F5F0FF] px-3 py-1 text-xs text-[#6B3FD9]">
+                Tap any sound button!
+              </span>
             </div>
 
             <canvas
               id="waveCanvas"
               width="560"
               height="240"
-              class="w-full rounded-xl border border-slate-800 bg-slate-900"
+              class="w-full rounded-2xl border-2 border-[#DECFFF] bg-[#F8F5FF]"
             ></canvas>
 
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3 font-mono text-xs text-slate-400">
-              <span id="sfxStatus">Click a preset button on the left to synthesize and audition a sound.</span>
-              <span class="text-emerald-400">SCRATCH-SAFE</span>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#F5F0FF] px-4 py-3 text-sm font-semibold text-slate-700">
+              <span id="sfxStatus">👆 Click Coin, Jump, Laser, or Boom on the left to hear it!</span>
+              <span class="rounded-full bg-[#0FBD8C] px-3 py-0.5 text-xs font-extrabold text-white">Scratch Ready</span>
             </div>
           </div>
         </div>
@@ -173,11 +175,11 @@ export function initSfxGenerator(): void {
 
     const w = waveCanvas.width;
     const h = waveCanvas.height;
-    ctx.fillStyle = '#020617';
+    ctx.fillStyle = '#F8F5FF';
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle oscilloscope grid
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+    // Friendly pastel grid lines
+    ctx.strokeStyle = 'rgba(153, 102, 255, 0.14)';
     ctx.lineWidth = 1;
     for (let x = 40; x < w; x += 40) {
       ctx.beginPath();
@@ -192,8 +194,9 @@ export function initSfxGenerator(): void {
       ctx.stroke();
     }
 
-    // Center zero line
-    ctx.strokeStyle = 'rgba(34, 211, 238, 0.25)';
+    // Center line
+    ctx.strokeStyle = 'rgba(153, 102, 255, 0.35)';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(0, h / 2);
     ctx.lineTo(w, h / 2);
@@ -201,14 +204,15 @@ export function initSfxGenerator(): void {
 
     if (!samples) return;
 
-    ctx.strokeStyle = '#22d3ee';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#7C3AED';
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
     ctx.beginPath();
     const step = Math.max(1, Math.ceil(samples.length / w));
     const mid = h / 2;
     for (let x = 0; x < w; x++) {
       const sample = samples[x * step] || 0;
-      const y = mid + sample * mid * 0.85;
+      const y = mid + sample * mid * 0.82;
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
@@ -216,7 +220,9 @@ export function initSfxGenerator(): void {
   }
 
   function playBuffer(buffer: AudioBuffer): void {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!playbackCtx) playbackCtx = new AudioCtx();
     if (playbackCtx.state === 'suspended') {
       void playbackCtx.resume();
@@ -274,8 +280,8 @@ export function initSfxGenerator(): void {
     drawGridAndWave(rendered.getChannelData(0));
 
     const kb = ((rendered.length * 2 + 44) / 1024).toFixed(1);
-    sfxTelemetry.textContent = `${opts.wave.toUpperCase()} · ${opts.dur.toFixed(2)}s · ${kb} KB`;
-    sfxStatus.textContent = `Generated 16-bit mono WAV (~${kb} KB). Ready to download for Scratch!`;
+    sfxTelemetry.textContent = `${opts.dur.toFixed(2)}s · ${kb} KB WAV`;
+    sfxStatus.textContent = `🎉 Cool sound ready (~${kb} KB)! Click "Save WAV" to use it in Scratch.`;
   }
 
   function encodeWavBlob(buffer: AudioBuffer): Blob {
@@ -360,7 +366,7 @@ export function initSfxGenerator(): void {
 
   btnExport.addEventListener('click', () => {
     if (!lastAudioBuffer) {
-      sfxStatus.textContent = 'Please click a preset or "Preview Sound" first.';
+      sfxStatus.textContent = '👉 Tap a sound button or click "Play Sound" first!';
       return;
     }
     const blob = encodeWavBlob(lastAudioBuffer);

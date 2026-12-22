@@ -1,5 +1,5 @@
 /**
- * Module 01: Sprite Cutout & Resize
+ * Module 01: Sprite Cutout & Resize (Scratch Blue #4C97FF theme)
  * - Instant solid-color Magic Wand (Canvas flood fill) + 4-corner auto-removal
  * - Undo history stack + Reset
  * - In-browser AI Background Removal powered by @imgly/background-removal with live progress bar
@@ -17,187 +17,186 @@ interface CanvasSnapshot {
 export function renderSpriteCutoutPanel(): string {
   return `
     <div class="flex flex-col gap-6">
-      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200/80 pb-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 rounded-3xl border-2 border-[#B8D8FF] bg-[#EEF6FF] px-5 py-4">
         <div>
-          <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">
-            <span class="h-1.5 w-1.5 rounded-full bg-cyan-500"></span>
-            Module 01 &middot; Image Lab
-          </div>
-          <h2 class="mt-1 text-xl font-bold tracking-tight text-slate-900">Sprite Cutout &amp; Scratch Resize</h2>
-          <p class="mt-1 text-sm text-slate-500">
-            Click any solid background to erase it instantly, or run on-device AI cutout for complex scenes. Transparent margins are auto-trimmed for Scratch centering.
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-[#4C97FF] px-3 py-1 text-xs font-extrabold text-white">
+            ✨ Step-by-Step Sprite Maker
+          </span>
+          <h2 class="mt-2 text-2xl font-extrabold text-slate-900">Sprite Cutout &amp; Resize</h2>
+          <p class="mt-1 text-sm font-medium text-slate-600">
+            Erase backgrounds with one click, or let Magic AI cut out tricky pictures for your Scratch game!
           </p>
         </div>
-        <div class="flex items-center gap-2 font-mono text-xs">
-          <span class="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-slate-600">PNG / HD SVG</span>
-          <span class="rounded-md border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-cyan-700">ON-DEVICE AI</span>
+        <div class="flex flex-wrap gap-2 text-xs font-extrabold">
+          <span class="rounded-full border-2 border-[#B8D8FF] bg-white px-3 py-1.5 text-[#2B6CB0]">🖼️ PNG &amp; HD SVG</span>
+          <span class="rounded-full border-2 border-[#DECFFF] bg-white px-3 py-1.5 text-[#6B3FD9]">🤖 Built-in AI</span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <!-- Left Controls -->
         <div class="space-y-4 lg:col-span-5">
-          <div>
-            <label for="cutoutFile" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
-              1. Upload Sprite Image
+          <div class="rounded-3xl border-2 border-[#D6E8FF] bg-white p-4 shadow-xs">
+            <label for="cutoutFile" class="mb-2 block text-sm font-extrabold text-slate-800">
+              1️⃣ Pick Your Picture
             </label>
             <input
               type="file"
               id="cutoutFile"
               accept="image/*"
-              class="block w-full cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-indigo-600 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:border-indigo-300"
+              class="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#B8D8FF] bg-[#F7FBFF] px-3 py-2.5 text-sm font-semibold text-slate-700 file:mr-3 file:cursor-pointer file:rounded-xl file:border-0 file:bg-[#4C97FF] file:px-4 file:py-2 file:text-xs file:font-extrabold file:text-white hover:border-[#4C97FF]"
             />
           </div>
 
-          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <!-- Magic Wand Controls -->
+          <div class="space-y-3 rounded-3xl border-2 border-[#D6E8FF] bg-white p-4 shadow-xs">
             <div class="flex items-center justify-between">
-              <label for="tolRange" class="text-xs font-semibold uppercase tracking-wide text-slate-600">
-                Magic Wand Tolerance
+              <label for="tolRange" class="text-sm font-extrabold text-slate-800">
+                🪄 Magic Wand Strength
               </label>
-              <span id="tolVal" class="rounded bg-slate-900 px-2 py-0.5 font-mono text-xs font-semibold text-cyan-300">38</span>
+              <span id="tolVal" class="rounded-full bg-[#4C97FF] px-3 py-0.5 text-sm font-extrabold text-white">38</span>
             </div>
-            <input type="range" id="tolRange" class="tech-slider" min="5" max="120" value="38" />
-            <p class="text-xs text-slate-500">Higher values erase a wider range of similar shades when clicking the preview.</p>
+            <input type="range" id="tolRange" class="kid-slider" style="--slider-color: #4C97FF" min="5" max="120" value="38" />
+            <p class="text-xs font-medium text-slate-500">
+              Slide right to erase more similar colors when you click the background.
+            </p>
 
-            <div class="flex flex-wrap gap-2 pt-1">
+            <div class="flex flex-wrap gap-2.5 pt-1">
               <button
                 id="btnAutoCorners"
                 type="button"
-                class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700 active:scale-[0.99]"
+                class="btn-3d flex-1 border-[#3373CC] bg-[#4C97FF] px-4 py-2.5 text-sm text-white"
               >
-                Auto-Remove Corners
+                🪄 Remove Corners
               </button>
               <button
                 id="btnUndoCutout"
                 type="button"
                 disabled
-                class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45"
+                class="btn-3d border-slate-300 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-700"
               >
-                Undo
+                ↩️ Undo
               </button>
               <button
                 id="btnResetCutout"
                 type="button"
-                class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+                class="btn-3d border-slate-300 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-700"
               >
-                Reset
+                🔄 Reset
               </button>
             </div>
           </div>
 
-          <!-- On-Device AI Cutout Card -->
-          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4 text-slate-100">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">
-                  Browser Neural Cutout
-                </div>
-                <p class="mt-0.5 text-xs text-slate-400">
-                  Runs locally via WebAssembly. First run downloads the AI model (~40 MB) and caches it in your browser.
-                </p>
-              </div>
+          <!-- Friendly Magic AI Card -->
+          <div class="rounded-3xl border-2 border-[#D5C0FF] bg-[#F5F0FF] p-4 shadow-xs">
+            <div class="text-sm font-extrabold text-[#5B21B6]">
+              ✨ Magic AI Background Remover
             </div>
+            <p class="mt-1 text-xs font-medium text-slate-600">
+              Great for busy photos! First time takes a few seconds to load the helper model on your device.
+            </p>
 
-            <div class="mt-3 flex flex-wrap items-center gap-2">
+            <div class="mt-3 flex flex-wrap items-center gap-2.5">
               <select
                 id="aiModelSelect"
-                class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs text-slate-200 focus:border-cyan-400 focus:outline-none"
-                title="Choose AI model quality"
+                class="rounded-2xl border-2 border-[#D5C0FF] bg-white px-3 py-2.5 text-xs font-bold text-slate-700 focus:border-[#9966FF] focus:outline-none"
+                title="Choose AI speed or detail"
               >
-                <option value="isnet_quint8" selected>Fast Model (~40 MB)</option>
-                <option value="isnet_fp16">HD Model (~80 MB)</option>
+                <option value="isnet_quint8" selected>⚡ Fast Mode (~40 MB)</option>
+                <option value="isnet_fp16">🌟 Extra Detail (~80 MB)</option>
               </select>
               <button
                 id="btnAiCutout"
                 type="button"
-                class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-500 to-cyan-500 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
+                class="btn-3d flex-1 border-[#774DCB] bg-[#9966FF] px-4 py-2.5 text-sm text-white"
               >
-                AI Remove Background
+                ✨ Magic AI Cutout
               </button>
             </div>
 
-            <!-- Live Download & Inference Progress Bar -->
-            <div id="aiProgressWrap" class="mt-3 hidden space-y-1.5 rounded-lg border border-slate-800 bg-slate-900/90 p-3">
-              <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
-                <span id="aiProgressLabel" class="truncate text-slate-300">Initializing AI model...</span>
-                <span id="aiProgressPct" class="shrink-0 font-semibold text-cyan-400">0%</span>
+            <!-- Live Download & Processing Progress Bar -->
+            <div id="aiProgressWrap" class="mt-3 hidden space-y-2 rounded-2xl border-2 border-[#DECFFF] bg-white p-3">
+              <div class="flex items-center justify-between gap-2 text-xs font-extrabold">
+                <span id="aiProgressLabel" class="truncate text-[#5B21B6]">Starting Magic AI...</span>
+                <span id="aiProgressPct" class="shrink-0 rounded-full bg-[#F5F0FF] px-2.5 py-0.5 text-[#774DCB]">0%</span>
               </div>
-              <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div class="h-3 w-full overflow-hidden rounded-full bg-[#EFE6FF]">
                 <div
                   id="aiProgressBar"
-                  class="h-full w-0 rounded-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 transition-all duration-150"
+                  class="h-full w-0 rounded-full bg-gradient-to-r from-[#4C97FF] via-[#9966FF] to-[#0FBD8C] transition-all duration-150"
                 ></div>
               </div>
-              <div id="aiProgressDetail" class="font-mono text-[10px] text-slate-500"></div>
+              <div id="aiProgressDetail" class="text-xs font-semibold text-slate-500"></div>
             </div>
           </div>
 
-          <!-- Export Preset & Buttons -->
-          <div class="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+          <!-- Save & Export Card -->
+          <div class="space-y-3 rounded-3xl border-2 border-[#B7F2DF] bg-white p-4 shadow-xs">
             <div>
-              <label for="scratchSizePreset" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
-                Scratch Export Size (Auto-Trimmed)
+              <label for="scratchSizePreset" class="mb-1.5 block text-sm font-extrabold text-slate-800">
+                2️⃣ Pick Sprite Size (Auto-Centered!)
               </label>
               <select
                 id="scratchSizePreset"
-                class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none"
+                class="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#4C97FF] focus:outline-none"
               >
-                <option value="480">Standard Sprite (Max side &le; 480 px)</option>
-                <option value="960" selected>Scratch 3.0 HD Bitmap (Max side &le; 960 px)</option>
+                <option value="480">Normal Sprite (Up to 480 px)</option>
+                <option value="960" selected>Super Crisp HD (Up to 960 px)</option>
                 <option value="0">Keep Original Size</option>
               </select>
             </div>
 
-            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <button
                 id="btnExportCutoutPng"
                 type="button"
-                class="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
+                class="btn-3d border-[#0B8E69] bg-[#0FBD8C] px-4 py-3 text-sm text-white"
               >
-                Download Transparent PNG
+                ⬇️ Save PNG
               </button>
               <button
                 id="btnExportCutoutSvg"
                 type="button"
-                class="inline-flex items-center justify-center rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
+                class="btn-3d border-[#CF8B17] bg-[#FFAB19] px-4 py-3 text-sm text-white"
               >
-                Download HD Vector SVG
+                🌟 Save HD SVG
               </button>
             </div>
 
-            <div class="rounded-lg border border-indigo-100 bg-indigo-50/70 px-3 py-2 text-xs text-indigo-900">
-              <strong class="font-semibold">HD Vector Tip:</strong> SVG wraps your PNG so Scratch skips bitmap downscaling. Do <strong>not</strong> click "Convert to Bitmap" after importing.
+            <div class="rounded-2xl border-2 border-[#FFE0A3] bg-[#FFF8EB] px-3.5 py-2.5 text-xs font-semibold text-[#945600]">
+              💡 <strong>Pro Tip:</strong> Save as <strong>HD SVG</strong> so your sprite stays super sharp in full screen! After uploading to Scratch, don't click "Convert to Bitmap".
             </div>
           </div>
         </div>
 
         <!-- Right Preview Stage -->
         <div class="space-y-3 lg:col-span-7">
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2 font-mono text-xs text-slate-300">
-            <span id="cutoutDimBadge">NO IMAGE LOADED</span>
-            <span id="cutoutUndoBadge" class="text-cyan-400">MAGIC WAND READY</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[#B8D8FF] bg-[#EEF6FF] px-4 py-2.5 text-xs font-extrabold text-[#2B6CB0]">
+            <span id="cutoutDimBadge">🖼️ No picture uploaded yet</span>
+            <span id="cutoutUndoBadge" class="rounded-full bg-white px-3 py-0.5 text-[#4C97FF]">Magic Wand Ready!</span>
           </div>
 
           <div
             id="cutoutDropZone"
-            class="checkerboard relative flex min-h-[380px] flex-col items-center justify-center overflow-auto rounded-2xl border-2 border-dashed border-slate-300 p-4 transition"
+            class="checkerboard relative flex min-h-[400px] flex-col items-center justify-center overflow-auto rounded-3xl border-3 border-dashed border-[#99C4FF] p-5 transition"
           >
             <div
               id="cutoutEmptyHint"
-              class="pointer-events-none rounded-xl border border-slate-200 bg-white/95 px-5 py-4 text-center shadow-xs"
+              class="pointer-events-none rounded-3xl border-2 border-[#B8D8FF] bg-white/95 px-6 py-5 text-center shadow-sm"
             >
-              <p class="text-sm font-semibold text-slate-700">Drop a sprite image here or click Upload</p>
-              <p class="mt-1 font-mono text-xs text-slate-400">PNG &middot; JPG &middot; WebP &middot; 100% Local</p>
+              <div class="text-4xl">🎨</div>
+              <p class="mt-2 text-base font-extrabold text-slate-800">Drop your sprite picture right here!</p>
+              <p class="mt-1 text-xs font-semibold text-slate-500">Or click "Choose File" on the left (PNG, JPG, WebP)</p>
             </div>
             <canvas
               id="cutoutCanvas"
-              class="hidden max-w-full cursor-crosshair rounded shadow-sm"
-              title="Click any background color to make it transparent"
+              class="hidden max-w-full cursor-crosshair rounded-xl shadow-sm"
+              title="Click any background color to erase it"
             ></canvas>
           </div>
 
-          <p id="cutoutInfo" class="font-mono text-xs text-slate-500">
-            Ready. Upload an image, then click any solid background spot on the preview to erase it.
+          <p id="cutoutInfo" class="rounded-2xl border border-[#D6E8FF] bg-white px-4 py-2.5 text-sm font-semibold text-slate-600">
+            👆 Tip: Upload a picture, then click any background spot to erase it!
           </p>
         </div>
       </div>
@@ -236,13 +235,13 @@ export function initSpriteCutout(): void {
 
   function updateBadges(): void {
     if (!originalImage) {
-      dimBadge.textContent = 'NO IMAGE LOADED';
-      undoBadge.textContent = 'MAGIC WAND READY';
+      dimBadge.textContent = '🖼️ No picture uploaded yet';
+      undoBadge.textContent = 'Magic Wand Ready!';
       btnUndo.disabled = true;
       return;
     }
-    dimBadge.textContent = `CANVAS ${canvas.width} x ${canvas.height} PX`;
-    undoBadge.textContent = `UNDO STEPS: ${history.length}`;
+    dimBadge.textContent = `📐 Size: ${canvas.width} × ${canvas.height} px`;
+    undoBadge.textContent = `Undo steps: ${history.length}`;
     btnUndo.disabled = history.length === 0;
   }
 
@@ -273,7 +272,7 @@ export function initSpriteCutout(): void {
       canvas.classList.remove('hidden');
       emptyHint.classList.add('hidden');
       updateBadges();
-      infoText.textContent = `Loaded "${file.name}" (${img.width} x ${img.height} px). Click any background spot to erase.`;
+      infoText.textContent = `🎉 Loaded "${file.name}" (${img.width} × ${img.height} px)! Click the background to erase it.`;
     };
     img.src = objUrl;
   }
@@ -331,16 +330,16 @@ export function initSpriteCutout(): void {
 
   dropZone.addEventListener('dragover', (e) => {
     e.preventDefault();
-    dropZone.classList.add('border-indigo-500', 'ring-2', 'ring-indigo-200');
+    dropZone.classList.add('border-[#4C97FF]', 'ring-4', 'ring-[#4C97FF]/25');
   });
 
   dropZone.addEventListener('dragleave', () => {
-    dropZone.classList.remove('border-indigo-500', 'ring-2', 'ring-indigo-200');
+    dropZone.classList.remove('border-[#4C97FF]', 'ring-4', 'ring-[#4C97FF]/25');
   });
 
   dropZone.addEventListener('drop', (e) => {
     e.preventDefault();
-    dropZone.classList.remove('border-indigo-500', 'ring-2', 'ring-indigo-200');
+    dropZone.classList.remove('border-[#4C97FF]', 'ring-4', 'ring-[#4C97FF]/25');
     loadImageFile(e.dataTransfer?.files?.[0]);
   });
 
@@ -352,12 +351,12 @@ export function initSpriteCutout(): void {
     const tol = parseInt(tolRange.value, 10);
     pushHistory();
     floodFillTransparent(x, y, tol);
-    infoText.textContent = `Erased region at (${x}, ${y}) with tolerance ${tol}. Click enclosed spots or Undo.`;
+    infoText.textContent = '✨ Poof! Background erased. Click other spots if needed, or hit Undo.';
   });
 
   btnAutoCorners.addEventListener('click', () => {
     if (!originalImage) {
-      infoText.textContent = 'Please upload an image first.';
+      infoText.textContent = '👉 Upload a picture first, then click Remove Corners!';
       return;
     }
     const tol = parseInt(tolRange.value, 10);
@@ -368,7 +367,7 @@ export function initSpriteCutout(): void {
     floodFillTransparent(w - 1, 0, tol);
     floodFillTransparent(0, h - 1, tol);
     floodFillTransparent(w - 1, h - 1, tol);
-    infoText.textContent = 'Removed solid corner backgrounds. Click any enclosed regions if needed.';
+    infoText.textContent = '🪄 Awesome! Corner backgrounds removed. Click any leftover spots to clean them up.';
   });
 
   btnUndo.addEventListener('click', () => {
@@ -378,7 +377,7 @@ export function initSpriteCutout(): void {
     canvas.height = snap.height;
     ctx.putImageData(snap.data, 0, 0);
     updateBadges();
-    infoText.textContent = 'Undid last edit.';
+    infoText.textContent = '↩️ Undid your last step!';
   });
 
   btnReset.addEventListener('click', () => {
@@ -389,25 +388,25 @@ export function initSpriteCutout(): void {
     ctx.clearRect(0, 0, originalImage.width, originalImage.height);
     ctx.drawImage(originalImage, 0, 0);
     updateBadges();
-    infoText.textContent = `Restored original image (${originalImage.width} x ${originalImage.height} px).`;
+    infoText.textContent = `🔄 Back to the original picture (${originalImage.width} × ${originalImage.height} px)!`;
   });
 
   btnAi.addEventListener('click', async () => {
     if (!originalFile || !originalImage) {
-      infoText.textContent = 'Please upload a sprite image before running AI Remove Background.';
+      infoText.textContent = '👉 Upload a picture first to try Magic AI Cutout!';
       return;
     }
 
     const selectedModel = aiModelSelect.value as 'isnet_quint8' | 'isnet_fp16';
     btnAi.disabled = true;
     aiModelSelect.disabled = true;
-    btnAi.textContent = 'Processing in Browser...';
+    btnAi.textContent = '✨ Working Magic...';
     aiProgressWrap.classList.remove('hidden');
-    aiProgressLabel.textContent = 'Loading AI engine...';
+    aiProgressLabel.textContent = 'Waking up Magic AI...';
     aiProgressPct.textContent = '0%';
-    aiProgressBar.style.width = '4%';
-    aiProgressDetail.textContent = 'Preparing WebAssembly runtime';
-    infoText.textContent = 'Running @imgly/background-removal directly in your browser...';
+    aiProgressBar.style.width = '5%';
+    aiProgressDetail.textContent = 'Getting ready right inside your browser';
+    infoText.textContent = '🤖 Magic AI is cutting out your sprite! Hang tight...';
 
     try {
       const { removeBackground } = await import('@imgly/background-removal');
@@ -421,23 +420,22 @@ export function initSpriteCutout(): void {
         progress: (key: string, current: number, total: number) => {
           const pct = total > 0 ? Math.min(100, Math.round((current / total) * 100)) : 0;
           aiProgressPct.textContent = `${pct}%`;
-          aiProgressBar.style.width = `${Math.max(4, pct)}%`;
+          aiProgressBar.style.width = `${Math.max(5, pct)}%`;
 
           if (key.startsWith('fetch:')) {
-            const assetName = key.replace('fetch:', '').split('/').pop() || 'model';
-            aiProgressLabel.textContent = `Downloading AI asset (${assetName})...`;
+            aiProgressLabel.textContent = 'Loading Magic AI helper...';
             if (total > 100_000) {
               const curMb = (current / 1_000_000).toFixed(1);
               const totMb = (total / 1_000_000).toFixed(1);
-              aiProgressDetail.textContent = `${curMb} MB / ${totMb} MB (cached automatically after first run)`;
+              aiProgressDetail.textContent = `${curMb} MB of ${totMb} MB (saved on your device for next time!)`;
             } else {
-              aiProgressDetail.textContent = 'Fetching runtime resources...';
+              aiProgressDetail.textContent = 'Preparing AI tools...';
             }
           } else if (key.startsWith('compute:')) {
-            aiProgressLabel.textContent = 'Running AI background removal...';
-            aiProgressDetail.textContent = 'Segmenting foreground sprite locally on CPU/GPU';
+            aiProgressLabel.textContent = 'Cutting out your sprite...';
+            aiProgressDetail.textContent = 'Almost done!';
           } else {
-            aiProgressLabel.textContent = `Working (${key})...`;
+            aiProgressLabel.textContent = 'Working on your picture...';
           }
         },
       });
@@ -452,34 +450,34 @@ export function initSpriteCutout(): void {
         ctx.clearRect(0, 0, resultImg.width, resultImg.height);
         ctx.drawImage(resultImg, 0, 0);
         updateBadges();
-        aiProgressLabel.textContent = 'AI cutout complete!';
+        aiProgressLabel.textContent = '🎉 Magic AI Cutout Complete!';
         aiProgressPct.textContent = '100%';
         aiProgressBar.style.width = '100%';
-        aiProgressDetail.textContent = `Output ready (${resultImg.width} x ${resultImg.height} px)`;
-        infoText.textContent = `AI cutout complete (${resultImg.width} x ${resultImg.height} px). Export as PNG or HD SVG below.`;
+        aiProgressDetail.textContent = `Your sprite is ready (${resultImg.width} × ${resultImg.height} px)!`;
+        infoText.textContent = `🎉 Magic AI cutout complete (${resultImg.width} × ${resultImg.height} px)! Click Save PNG or Save HD SVG.`;
       };
       resultImg.src = objUrl;
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
-      aiProgressLabel.textContent = 'AI cutout failed';
+      aiProgressLabel.textContent = 'Oops! Magic AI hit a snag';
       aiProgressDetail.textContent = message;
-      infoText.textContent = `AI background removal failed: ${message}`;
+      infoText.textContent = `Oops! Magic AI couldn't finish: ${message}`;
     } finally {
       btnAi.disabled = false;
       aiModelSelect.disabled = false;
-      btnAi.textContent = 'AI Remove Background';
+      btnAi.textContent = '✨ Magic AI Cutout';
     }
   });
 
   function handleExport(format: 'png' | 'svg'): void {
     if (!originalImage) {
-      infoText.textContent = 'Please upload an image first.';
+      infoText.textContent = '👉 Upload a picture first before saving!';
       return;
     }
     const maxDim = parseInt(sizePreset.value, 10);
     const trimmed = buildTrimmedCanvas(canvas, maxDim);
     exportCanvasAsFormat(trimmed, format, 'scratch_sprite');
-    infoText.textContent = `Exported ${format.toUpperCase()} (${trimmed.width} x ${trimmed.height} px, auto-trimmed for Scratch).`;
+    infoText.textContent = `✅ Saved ${format.toUpperCase()} (${trimmed.width} × ${trimmed.height} px) — trimmed and ready for Scratch!`;
   }
 
   btnPng.addEventListener('click', () => handleExport('png'));
