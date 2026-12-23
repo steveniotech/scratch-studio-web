@@ -135,3 +135,48 @@ input[type="range"].kid-slider::-moz-range-thumb {
   border-bottom-width: 0;
   border-top-left-radius: 3px;
 }
+
+/* Vinyl die-cut stickers: crisp white contour + soft drop shadow + playful tilt */
+.die-cut-sticker {
+  display: inline-block;
+  transform: rotate(var(--sticker-rot, 0deg));
+  filter:
+    drop-shadow(0 6px 10px rgba(15, 23, 42, 0.14))
+    drop-shadow(0 2px 3px rgba(15, 23, 42, 0.08));
+  will-change: transform;
+}
+
+.sticker-float {
+  animation: stickerFloat 4.6s ease-in-out infinite;
+}
+
+.sticker-float-slow {
+  animation: stickerFloat 6s ease-in-out infinite;
+  animation-delay: -2.2s;
+}
+
+.die-cut-sticker-interactive {
+  cursor: default;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.die-cut-sticker-interactive:hover {
+  animation: stickerWiggle 0.45s ease-in-out;
+}
+
+@keyframes stickerFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--sticker-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-7px) rotate(calc(var(--sticker-rot, 0deg) + 3deg));
+  }
+}
+
+@keyframes stickerWiggle {
+  0%   { transform: rotate(var(--sticker-rot, 0deg)) scale(1); }
+  25%  { transform: rotate(calc(var(--sticker-rot, 0deg) - 10deg)) scale(1.12); }
+  55%  { transform: rotate(calc(var(--sticker-rot, 0deg) + 10deg)) scale(1.12); }
+  80%  { transform: rotate(calc(var(--sticker-rot, 0deg) - 4deg)) scale(1.06); }
+  100% { transform: rotate(var(--sticker-rot, 0deg)) scale(1); }
+}
