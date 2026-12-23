@@ -10,6 +10,7 @@
 import {
   STICKER_CATEGORIES,
   STICKER_LIBRARY,
+  buildLibraryStickerCanvasSvg,
   buildLibraryStickerSvg,
   type LibrarySticker,
   type StickerCategory,
@@ -95,7 +96,7 @@ export function renderStickerMakerPanel(): string {
             <!-- Scrollable Sticker Grid -->
             <div
               id="stickerLibraryGrid"
-              class="grid max-h-[380px] grid-cols-3 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-4"
+              class="grid max-h-[380px] grid-cols-3 gap-2.5 overflow-x-hidden overflow-y-auto p-0.5 sm:grid-cols-4"
             ></div>
           </div>
 
@@ -363,7 +364,7 @@ export function initStickerMaker(): void {
     if (uploadedImg) {
       fgImg = uploadedImg;
     } else {
-      const svgStr = buildLibraryStickerSvg(selectedSticker, customMainColor);
+      const svgStr = buildLibraryStickerCanvasSvg(selectedSticker, customMainColor);
       fgImg = await loadSvgAsImage(svgStr);
     }
     if (mySeq !== renderSeq) return;
@@ -549,7 +550,7 @@ export function initStickerMaker(): void {
             data-sticker-card="${s.id}"
             role="button"
             tabindex="0"
-            class="group relative flex cursor-pointer flex-col items-center rounded-2xl border-2 p-2 text-center transition hover:-translate-y-0.5 ${
+            class="sticker-card group relative flex cursor-pointer flex-col items-center overflow-hidden rounded-2xl border-2 p-2 text-center transition hover:-translate-y-0.5 ${
               isSelected
                 ? 'border-[#00BCD4] bg-[#ECFEFF] shadow-xs ring-2 ring-[#00BCD4]/30'
                 : 'border-[#E0F7FA] bg-[#FAFEFF] hover:border-[#67E8F9]'
@@ -559,14 +560,14 @@ export function initStickerMaker(): void {
               type="button"
               data-quick-dl="${s.id}"
               title="Quick Download PNG"
-              class="absolute right-1.5 top-1.5 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#A5F3FC] bg-white/95 text-[11px] opacity-80 shadow-2xs transition hover:scale-110 hover:bg-[#00BCD4] hover:text-white group-hover:opacity-100"
+              class="absolute right-1.5 top-1.5 z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#A5F3FC] bg-white/95 text-[11px] opacity-80 shadow-2xs transition hover:scale-110 hover:bg-[#00BCD4] hover:text-white group-hover:opacity-100"
             >
               ⬇️
             </button>
-            <div class="h-14 w-14">
+            <div class="mx-auto flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden sm:h-16 sm:w-16">
               ${buildLibraryStickerSvg(s)}
             </div>
-            <span class="mt-1 line-clamp-1 text-[11px] font-extrabold text-slate-700">${s.name}</span>
+            <span class="mt-1 line-clamp-1 w-full text-[11px] font-extrabold text-slate-700">${s.name}</span>
           </div>
         `;
       })

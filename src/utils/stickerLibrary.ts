@@ -570,9 +570,16 @@ export const STICKER_LIBRARY: LibrarySticker[] = [
   },
 ];
 
-/** Builds a standalone 100x100 SVG string for a library sticker with the given accent color. */
+/** Builds a responsive inline SVG string (no hardcoded huge width/height) for thumbnail cards. */
 export function buildLibraryStickerSvg(sticker: LibrarySticker, accentColor?: string): string {
   const color = accentColor || sticker.defaultColor;
   const body = sticker.innerSvg.replaceAll('{{COLOR}}', color);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="240" height="240">${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="block h-full w-full">${body}</svg>`;
+}
+
+/** Builds a crisp high-resolution SVG string with explicit dimensions for Canvas2D rasterization. */
+export function buildLibraryStickerCanvasSvg(sticker: LibrarySticker, accentColor?: string): string {
+  const color = accentColor || sticker.defaultColor;
+  const body = sticker.innerSvg.replaceAll('{{COLOR}}', color);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="320" height="320">${body}</svg>`;
 }
