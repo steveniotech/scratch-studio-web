@@ -10,6 +10,11 @@ import { initArtText, renderArtTextPanel } from './modules/artText';
 import { initSpriteSheet, renderSpriteSheetPanel } from './modules/spriteSheet';
 import { initAudioTrimmer, renderAudioTrimmerPanel } from './modules/audioTrimmer';
 
+// Auto-recover if a user had an older tab open before a fresh Netlify deploy
+window.addEventListener('vite:preloadError', () => {
+  window.location.reload();
+});
+
 interface TabDef {
   id: string;
   emoji: string;
@@ -28,8 +33,8 @@ const TABS: TabDef[] = [
   {
     id: 'cutout',
     emoji: '✨',
-    label: 'Sprite Cutout',
-    tooltip: 'Remove image backgrounds & resize sprites for Scratch!',
+    label: 'Background Remover',
+    tooltip: 'Remove image backgrounds automatically for Scratch!',
     tooltipBg: '#EEF6FF',
     tooltipBorder: '#4C97FF',
     tooltipText: '#1E4E8C',
@@ -41,8 +46,8 @@ const TABS: TabDef[] = [
   {
     id: 'sfx',
     emoji: '🎵',
-    label: '8-bit Sounds',
-    tooltip: 'Make retro game sounds like coin, jump & laser!',
+    label: 'Fun Sound',
+    tooltip: 'Make fun retro game sounds like coin, jump & laser!',
     tooltipBg: '#F5F0FF',
     tooltipBorder: '#9966FF',
     tooltipText: '#5528B8',
@@ -54,8 +59,8 @@ const TABS: TabDef[] = [
   {
     id: 'arttext',
     emoji: '🎨',
-    label: 'Game Title',
-    tooltip: 'Create colorful 3D text for game titles & buttons!',
+    label: 'Title Text',
+    tooltip: 'Create colorful 3D title text for games & buttons!',
     tooltipBg: '#FFF8EB',
     tooltipBorder: '#FFAB19',
     tooltipText: '#945600',

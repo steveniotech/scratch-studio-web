@@ -16,6 +16,18 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# Prevent browsers from caching the HTML entry point so users always fetch
+# the latest hashed Vite JS/CSS chunks after every deployment.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
 # Serve WebAssembly files with the proper MIME type and long cache lifetime.
 [[headers]]
   for = "/assets/*.wasm"

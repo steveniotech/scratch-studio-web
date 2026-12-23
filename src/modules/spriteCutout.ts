@@ -1,18 +1,14 @@
 /**
- * Module 01: Sprite Cutout & Resize (Scratch Blue #4C97FF theme)
- * - Instant solid-color Magic Wand (Canvas flood fill) + 4-corner auto-removal
- * - Undo history stack + Reset
- * - In-browser AI Background Removal powered by @imgly/background-removal with live progress bar
- * - Auto-trim transparent margins & export Scratch-ready PNG (480 / 960 / Original) or HD Vector SVG
+ * Module 01: Background Remover (Scratch Blue #4C97FF theme)
+ * - Ultra-simple 3-step workflow built for young Scratch creators:
+ *   1. Drag & drop or pick an image (PNG / JPG / WEBP)
+ *   2. Click "Remove Background" powered by @imgly/background-removal with a live progress bar
+ *   3. Automatically trims transparent borders & fits Scratch HD size (max 960 px), then Download PNG
  */
 
 import { buildTrimmedCanvas, exportCanvasAsFormat } from '../utils/export';
 
-interface CanvasSnapshot {
-  width: number;
-  height: number;
-  data: ImageData;
-}
+const SCRATCH_HD_MAX_DIM = 960;
 
 export function renderSpriteCutoutPanel(): string {
   return `
@@ -20,107 +16,62 @@ export function renderSpriteCutoutPanel(): string {
       <div class="flex flex-wrap items-center justify-between gap-4 rounded-3xl border-2 border-[#B8D8FF] bg-[#EEF6FF] px-5 py-4">
         <div>
           <span class="inline-flex items-center gap-1.5 rounded-full bg-[#4C97FF] px-3 py-1 text-xs font-extrabold text-white">
-            ✨ Step-by-Step Sprite Maker
+            ✨ One-Click Sprite Cutout
           </span>
-          <h2 class="mt-2 text-2xl font-extrabold text-slate-900">Sprite Cutout &amp; Resize</h2>
+          <h2 class="mt-2 text-2xl font-extrabold text-slate-900">Background Remover</h2>
           <p class="mt-1 text-sm font-medium text-slate-600">
-            Erase backgrounds with one click, or let Magic AI cut out tricky pictures for your Scratch game!
+            Upload a picture, tap one big button to erase the background, and download a clean sprite ready for Scratch!
           </p>
         </div>
         <div class="flex flex-wrap gap-2 text-xs font-extrabold">
-          <span class="rounded-full border-2 border-[#B8D8FF] bg-white px-3 py-1.5 text-[#2B6CB0]">🖼️ PNG &amp; HD SVG</span>
-          <span class="rounded-full border-2 border-[#DECFFF] bg-white px-3 py-1.5 text-[#6B3FD9]">🤖 Built-in AI</span>
+          <span class="rounded-full border-2 border-[#B8D8FF] bg-white px-3 py-1.5 text-[#2B6CB0]">🖼️ PNG / JPG / WEBP</span>
+          <span class="rounded-full border-2 border-[#B7F2DF] bg-white px-3 py-1.5 text-[#087F5B]">📐 Auto-Sized for Scratch</span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        <!-- Left Controls -->
+        <!-- Left Simple 3-Step Controls -->
         <div class="space-y-4 lg:col-span-5">
-          <div class="rounded-3xl border-2 border-[#D6E8FF] bg-white p-4 shadow-xs">
-            <label for="cutoutFile" class="mb-2 block text-sm font-extrabold text-slate-800">
-              1️⃣ Pick Your Picture
+          <!-- Step 1: Upload -->
+          <div class="rounded-3xl border-2 border-[#D6E8FF] bg-white p-5 shadow-xs">
+            <label for="cutoutFile" class="mb-2 block text-base font-extrabold text-slate-800">
+              1️⃣ Upload Your Picture
             </label>
             <input
               type="file"
               id="cutoutFile"
-              accept="image/*"
+              accept="image/png,image/jpeg,image/webp,image/*"
               class="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#B8D8FF] bg-[#F7FBFF] px-3 py-2.5 text-sm font-semibold text-slate-700 file:mr-3 file:cursor-pointer file:rounded-xl file:border-0 file:bg-[#4C97FF] file:px-4 file:py-2 file:text-xs file:font-extrabold file:text-white hover:border-[#4C97FF]"
             />
+            <p class="mt-2 text-xs font-semibold text-slate-500">
+              You can also drag &amp; drop a PNG, JPG, or WEBP onto the preview box!
+            </p>
           </div>
 
-          <!-- Magic Wand Controls -->
-          <div class="space-y-3 rounded-3xl border-2 border-[#D6E8FF] bg-white p-4 shadow-xs">
-            <div class="flex items-center justify-between">
-              <label for="tolRange" class="text-sm font-extrabold text-slate-800">
-                🪄 Magic Wand Strength
-              </label>
-              <span id="tolVal" class="rounded-full bg-[#4C97FF] px-3 py-0.5 text-sm font-extrabold text-white">38</span>
+          <!-- Step 2: Big Remove Background Button + Progress Bar -->
+          <div class="space-y-3 rounded-3xl border-2 border-[#B8D8FF] bg-[#EEF6FF] p-5 shadow-xs">
+            <div class="text-base font-extrabold text-[#1E4E8C]">
+              2️⃣ Erase the Background
             </div>
-            <input type="range" id="tolRange" class="kid-slider" style="--slider-color: #4C97FF" min="5" max="120" value="38" />
-            <p class="text-xs font-medium text-slate-500">
-              Slide right to erase more similar colors when you click the background.
+            <button
+              id="btnAiCutout"
+              type="button"
+              disabled
+              class="btn-3d w-full border-[#3373CC] bg-[#4C97FF] px-5 py-4 text-base text-white shadow-sm"
+            >
+              ✨ Remove Background
+            </button>
+            <p class="text-xs font-semibold text-slate-600">
+              Runs safely right in your browser. The first time takes a few seconds to load the AI helper, then it's super fast!
             </p>
 
-            <div class="flex flex-wrap gap-2.5 pt-1">
-              <button
-                id="btnAutoCorners"
-                type="button"
-                class="btn-3d flex-1 border-[#3373CC] bg-[#4C97FF] px-4 py-2.5 text-sm text-white"
-              >
-                🪄 Remove Corners
-              </button>
-              <button
-                id="btnUndoCutout"
-                type="button"
-                disabled
-                class="btn-3d border-slate-300 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-700"
-              >
-                ↩️ Undo
-              </button>
-              <button
-                id="btnResetCutout"
-                type="button"
-                class="btn-3d border-slate-300 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-700"
-              >
-                🔄 Reset
-              </button>
-            </div>
-          </div>
-
-          <!-- Friendly Magic AI Card -->
-          <div class="rounded-3xl border-2 border-[#D5C0FF] bg-[#F5F0FF] p-4 shadow-xs">
-            <div class="text-sm font-extrabold text-[#5B21B6]">
-              ✨ Magic AI Background Remover
-            </div>
-            <p class="mt-1 text-xs font-medium text-slate-600">
-              Great for busy photos! First time takes a few seconds to load the helper model on your device.
-            </p>
-
-            <div class="mt-3 flex flex-wrap items-center gap-2.5">
-              <select
-                id="aiModelSelect"
-                class="rounded-2xl border-2 border-[#D5C0FF] bg-white px-3 py-2.5 text-xs font-bold text-slate-700 focus:border-[#9966FF] focus:outline-none"
-                title="Choose AI speed or detail"
-              >
-                <option value="isnet_quint8" selected>⚡ Fast Mode (~40 MB)</option>
-                <option value="isnet_fp16">🌟 Extra Detail (~80 MB)</option>
-              </select>
-              <button
-                id="btnAiCutout"
-                type="button"
-                class="btn-3d flex-1 border-[#774DCB] bg-[#9966FF] px-4 py-2.5 text-sm text-white"
-              >
-                ✨ Magic AI Cutout
-              </button>
-            </div>
-
-            <!-- Live Download & Processing Progress Bar -->
-            <div id="aiProgressWrap" class="mt-3 hidden space-y-2 rounded-2xl border-2 border-[#DECFFF] bg-white p-3">
+            <!-- Live Download & Cutout Progress Bar -->
+            <div id="aiProgressWrap" class="hidden space-y-2 rounded-2xl border-2 border-[#B8D8FF] bg-white p-3.5">
               <div class="flex items-center justify-between gap-2 text-xs font-extrabold">
-                <span id="aiProgressLabel" class="truncate text-[#5B21B6]">Starting Magic AI...</span>
-                <span id="aiProgressPct" class="shrink-0 rounded-full bg-[#F5F0FF] px-2.5 py-0.5 text-[#774DCB]">0%</span>
+                <span id="aiProgressLabel" class="truncate text-[#1E4E8C]">Starting AI helper...</span>
+                <span id="aiProgressPct" class="shrink-0 rounded-full bg-[#EEF6FF] px-2.5 py-0.5 text-[#3373CC]">0%</span>
               </div>
-              <div class="h-3 w-full overflow-hidden rounded-full bg-[#EFE6FF]">
+              <div class="h-3.5 w-full overflow-hidden rounded-full bg-[#DCEBFF]">
                 <div
                   id="aiProgressBar"
                   class="h-full w-0 rounded-full bg-gradient-to-r from-[#4C97FF] via-[#9966FF] to-[#0FBD8C] transition-all duration-150"
@@ -130,74 +81,62 @@ export function renderSpriteCutoutPanel(): string {
             </div>
           </div>
 
-          <!-- Save & Export Card -->
-          <div class="space-y-3 rounded-3xl border-2 border-[#B7F2DF] bg-white p-4 shadow-xs">
-            <div>
-              <label for="scratchSizePreset" class="mb-1.5 block text-sm font-extrabold text-slate-800">
-                2️⃣ Pick Sprite Size (Auto-Centered!)
-              </label>
-              <select
-                id="scratchSizePreset"
-                class="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-800 focus:border-[#4C97FF] focus:outline-none"
-              >
-                <option value="480">Normal Sprite (Up to 480 px)</option>
-                <option value="960" selected>Super Crisp HD (Up to 960 px)</option>
-                <option value="0">Keep Original Size</option>
-              </select>
+          <!-- Step 3: Download PNG & Upload Another -->
+          <div class="space-y-3 rounded-3xl border-2 border-[#B7F2DF] bg-white p-5 shadow-xs">
+            <div class="text-base font-extrabold text-slate-800">
+              3️⃣ Save for Scratch
             </div>
-
             <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <button
                 id="btnExportCutoutPng"
                 type="button"
-                class="btn-3d border-[#0B8E69] bg-[#0FBD8C] px-4 py-3 text-sm text-white"
+                disabled
+                class="btn-3d border-[#0B8E69] bg-[#0FBD8C] px-4 py-3.5 text-sm text-white"
               >
-                ⬇️ Save PNG
+                ⬇️ Download PNG
               </button>
               <button
-                id="btnExportCutoutSvg"
+                id="btnUploadAnother"
                 type="button"
-                class="btn-3d border-[#CF8B17] bg-[#FFAB19] px-4 py-3 text-sm text-white"
+                class="btn-3d border-slate-300 bg-slate-100 px-4 py-3.5 text-sm text-slate-700"
               >
-                🌟 Save HD SVG
+                🔄 Upload Another
               </button>
             </div>
-
-            <div class="rounded-2xl border-2 border-[#FFE0A3] bg-[#FFF8EB] px-3.5 py-2.5 text-xs font-semibold text-[#945600]">
-              💡 <strong>Pro Tip:</strong> Save as <strong>HD SVG</strong> so your sprite stays super sharp in full screen! After uploading to Scratch, don't click "Convert to Bitmap".
-            </div>
+            <p class="text-xs font-semibold text-slate-500">
+              Extra transparent edges are trimmed automatically and resized to fit Scratch (up to 960 px).
+            </p>
           </div>
+
+          <p id="cutoutInfo" class="rounded-2xl border border-[#D6E8FF] bg-white px-4 py-2.5 text-sm font-semibold text-slate-600">
+            👆 Pick a picture to get started!
+          </p>
         </div>
 
-        <!-- Right Preview Stage -->
+        <!-- Right Transparent Checkerboard Preview -->
         <div class="space-y-3 lg:col-span-7">
           <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[#B8D8FF] bg-[#EEF6FF] px-4 py-2.5 text-xs font-extrabold text-[#2B6CB0]">
             <span id="cutoutDimBadge">🖼️ No picture uploaded yet</span>
-            <span id="cutoutUndoBadge" class="rounded-full bg-white px-3 py-0.5 text-[#4C97FF]">Magic Wand Ready!</span>
+            <span id="cutoutStateBadge" class="rounded-full bg-white px-3 py-0.5 text-[#4C97FF]">Step 1: Upload</span>
           </div>
 
           <div
             id="cutoutDropZone"
-            class="checkerboard relative flex min-h-[400px] flex-col items-center justify-center overflow-auto rounded-3xl border-3 border-dashed border-[#99C4FF] p-5 transition"
+            class="checkerboard relative flex min-h-[420px] cursor-pointer flex-col items-center justify-center overflow-auto rounded-3xl border-3 border-dashed border-[#99C4FF] p-6 transition hover:border-[#4C97FF]"
           >
             <div
               id="cutoutEmptyHint"
-              class="pointer-events-none rounded-3xl border-2 border-[#B8D8FF] bg-white/95 px-6 py-5 text-center shadow-sm"
+              class="pointer-events-none rounded-3xl border-2 border-[#B8D8FF] bg-white/95 px-7 py-6 text-center shadow-sm"
             >
-              <div class="text-4xl">🎨</div>
-              <p class="mt-2 text-base font-extrabold text-slate-800">Drop your sprite picture right here!</p>
-              <p class="mt-1 text-xs font-semibold text-slate-500">Or click "Choose File" on the left (PNG, JPG, WebP)</p>
+              <div class="text-5xl">🖼️</div>
+              <p class="mt-3 text-lg font-extrabold text-slate-800">Drop a picture here or click to upload!</p>
+              <p class="mt-1 text-xs font-semibold text-slate-500">Supports PNG, JPG, and WEBP</p>
             </div>
             <canvas
               id="cutoutCanvas"
-              class="hidden max-w-full cursor-crosshair rounded-xl shadow-sm"
-              title="Click any background color to erase it"
+              class="hidden max-w-full rounded-xl shadow-sm"
             ></canvas>
           </div>
-
-          <p id="cutoutInfo" class="rounded-2xl border border-[#D6E8FF] bg-white px-4 py-2.5 text-sm font-semibold text-slate-600">
-            👆 Tip: Upload a picture, then click any background spot to erase it!
-          </p>
         </div>
       </div>
     </div>
@@ -206,126 +145,78 @@ export function renderSpriteCutoutPanel(): string {
 
 export function initSpriteCutout(): void {
   const fileInput = document.getElementById('cutoutFile') as HTMLInputElement;
-  const tolRange = document.getElementById('tolRange') as HTMLInputElement;
-  const tolVal = document.getElementById('tolVal') as HTMLSpanElement;
-  const btnAutoCorners = document.getElementById('btnAutoCorners') as HTMLButtonElement;
-  const btnUndo = document.getElementById('btnUndoCutout') as HTMLButtonElement;
-  const btnReset = document.getElementById('btnResetCutout') as HTMLButtonElement;
   const btnAi = document.getElementById('btnAiCutout') as HTMLButtonElement;
-  const aiModelSelect = document.getElementById('aiModelSelect') as HTMLSelectElement;
   const aiProgressWrap = document.getElementById('aiProgressWrap') as HTMLDivElement;
   const aiProgressLabel = document.getElementById('aiProgressLabel') as HTMLSpanElement;
   const aiProgressPct = document.getElementById('aiProgressPct') as HTMLSpanElement;
   const aiProgressBar = document.getElementById('aiProgressBar') as HTMLDivElement;
   const aiProgressDetail = document.getElementById('aiProgressDetail') as HTMLDivElement;
-  const sizePreset = document.getElementById('scratchSizePreset') as HTMLSelectElement;
   const btnPng = document.getElementById('btnExportCutoutPng') as HTMLButtonElement;
-  const btnSvg = document.getElementById('btnExportCutoutSvg') as HTMLButtonElement;
+  const btnUploadAnother = document.getElementById('btnUploadAnother') as HTMLButtonElement;
   const dropZone = document.getElementById('cutoutDropZone') as HTMLDivElement;
   const emptyHint = document.getElementById('cutoutEmptyHint') as HTMLDivElement;
   const canvas = document.getElementById('cutoutCanvas') as HTMLCanvasElement;
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
   const dimBadge = document.getElementById('cutoutDimBadge') as HTMLSpanElement;
-  const undoBadge = document.getElementById('cutoutUndoBadge') as HTMLSpanElement;
+  const stateBadge = document.getElementById('cutoutStateBadge') as HTMLSpanElement;
   const infoText = document.getElementById('cutoutInfo') as HTMLParagraphElement;
 
-  let originalImage: HTMLImageElement | null = null;
-  let originalFile: File | null = null;
-  let history: CanvasSnapshot[] = [];
+  let uploadedFile: File | null = null;
+  let hasCutoutResult = false;
+  let isProcessing = false;
 
-  function updateBadges(): void {
-    if (!originalImage) {
-      dimBadge.textContent = '🖼️ No picture uploaded yet';
-      undoBadge.textContent = 'Magic Wand Ready!';
-      btnUndo.disabled = true;
-      return;
-    }
-    dimBadge.textContent = `📐 Size: ${canvas.width} × ${canvas.height} px`;
-    undoBadge.textContent = `Undo steps: ${history.length}`;
-    btnUndo.disabled = history.length === 0;
-  }
-
-  function pushHistory(): void {
-    if (!canvas.width || !canvas.height) return;
-    history.push({
-      width: canvas.width,
-      height: canvas.height,
-      data: ctx.getImageData(0, 0, canvas.width, canvas.height),
-    });
-    if (history.length > 15) history.shift();
-    updateBadges();
+  function resetAll(): void {
+    uploadedFile = null;
+    hasCutoutResult = false;
+    fileInput.value = '';
+    canvas.width = 0;
+    canvas.height = 0;
+    canvas.classList.add('hidden');
+    emptyHint.classList.remove('hidden');
+    dropZone.classList.add('cursor-pointer');
+    btnAi.disabled = true;
+    btnPng.disabled = true;
+    aiProgressWrap.classList.add('hidden');
+    dimBadge.textContent = '🖼️ No picture uploaded yet';
+    stateBadge.textContent = 'Step 1: Upload';
+    infoText.textContent = '👆 Pick a picture to get started!';
   }
 
   function loadImageFile(file: File | undefined): void {
-    if (!file || !file.type.startsWith('image/')) return;
-    originalFile = file;
+    if (!file || !file.type.startsWith('image/') || isProcessing) return;
+    uploadedFile = file;
+    hasCutoutResult = false;
+    btnPng.disabled = true;
+    aiProgressWrap.classList.add('hidden');
+
     const objUrl = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
       URL.revokeObjectURL(objUrl);
-      originalImage = img;
-      history = [];
       canvas.width = img.width;
       canvas.height = img.height;
       ctx.clearRect(0, 0, img.width, img.height);
       ctx.drawImage(img, 0, 0);
       canvas.classList.remove('hidden');
       emptyHint.classList.add('hidden');
-      updateBadges();
-      infoText.textContent = `🎉 Loaded "${file.name}" (${img.width} × ${img.height} px)! Click the background to erase it.`;
+      dropZone.classList.remove('cursor-pointer');
+      btnAi.disabled = false;
+      dimBadge.textContent = `📐 Original: ${img.width} × ${img.height} px`;
+      stateBadge.textContent = 'Step 2: Remove Background';
+      infoText.textContent = `🎉 Loaded "${file.name}"! Now click "✨ Remove Background".`;
     };
     img.src = objUrl;
   }
 
-  function floodFillTransparent(startX: number, startY: number, tolerance: number): void {
-    const w = canvas.width;
-    const h = canvas.height;
-    if (!w || !h || startX < 0 || startX >= w || startY < 0 || startY >= h) return;
-
-    const imgData = ctx.getImageData(0, 0, w, h);
-    const data = imgData.data;
-    const startIdx = (startY * w + startX) * 4;
-    if (data[startIdx + 3] === 0) return;
-
-    const sr = data[startIdx];
-    const sg = data[startIdx + 1];
-    const sb = data[startIdx + 2];
-    const visited = new Uint8Array(w * h);
-    const stack: number[] = [startX, startY];
-    const maxDiff = tolerance * 3;
-
-    while (stack.length > 0) {
-      const y = stack.pop()!;
-      const x = stack.pop()!;
-      if (x < 0 || x >= w || y < 0 || y >= h) continue;
-
-      const pos = y * w + x;
-      if (visited[pos]) continue;
-      visited[pos] = 1;
-
-      const idx = pos * 4;
-      if (data[idx + 3] === 0) continue;
-
-      const diff =
-        Math.abs(data[idx] - sr) +
-        Math.abs(data[idx + 1] - sg) +
-        Math.abs(data[idx + 2] - sb);
-
-      if (diff <= maxDiff) {
-        data[idx + 3] = 0;
-        stack.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
-      }
-    }
-
-    ctx.putImageData(imgData, 0, 0);
-  }
-
-  tolRange.addEventListener('input', () => {
-    tolVal.textContent = tolRange.value;
-  });
-
   fileInput.addEventListener('change', () => {
     loadImageFile(fileInput.files?.[0]);
+  });
+
+  // Allow clicking the empty dropzone to open the file picker
+  dropZone.addEventListener('click', () => {
+    if (!uploadedFile && !isProcessing) {
+      fileInput.click();
+    }
   });
 
   dropZone.addEventListener('dragover', (e) => {
@@ -343,76 +234,28 @@ export function initSpriteCutout(): void {
     loadImageFile(e.dataTransfer?.files?.[0]);
   });
 
-  canvas.addEventListener('click', (e) => {
-    if (!originalImage) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = Math.floor((e.clientX - rect.left) * (canvas.width / rect.width));
-    const y = Math.floor((e.clientY - rect.top) * (canvas.height / rect.height));
-    const tol = parseInt(tolRange.value, 10);
-    pushHistory();
-    floodFillTransparent(x, y, tol);
-    infoText.textContent = '✨ Poof! Background erased. Click other spots if needed, or hit Undo.';
-  });
-
-  btnAutoCorners.addEventListener('click', () => {
-    if (!originalImage) {
-      infoText.textContent = '👉 Upload a picture first, then click Remove Corners!';
-      return;
-    }
-    const tol = parseInt(tolRange.value, 10);
-    const w = canvas.width;
-    const h = canvas.height;
-    pushHistory();
-    floodFillTransparent(0, 0, tol);
-    floodFillTransparent(w - 1, 0, tol);
-    floodFillTransparent(0, h - 1, tol);
-    floodFillTransparent(w - 1, h - 1, tol);
-    infoText.textContent = '🪄 Awesome! Corner backgrounds removed. Click any leftover spots to clean them up.';
-  });
-
-  btnUndo.addEventListener('click', () => {
-    const snap = history.pop();
-    if (!snap) return;
-    canvas.width = snap.width;
-    canvas.height = snap.height;
-    ctx.putImageData(snap.data, 0, 0);
-    updateBadges();
-    infoText.textContent = '↩️ Undid your last step!';
-  });
-
-  btnReset.addEventListener('click', () => {
-    if (!originalImage) return;
-    pushHistory();
-    canvas.width = originalImage.width;
-    canvas.height = originalImage.height;
-    ctx.clearRect(0, 0, originalImage.width, originalImage.height);
-    ctx.drawImage(originalImage, 0, 0);
-    updateBadges();
-    infoText.textContent = `🔄 Back to the original picture (${originalImage.width} × ${originalImage.height} px)!`;
-  });
-
   btnAi.addEventListener('click', async () => {
-    if (!originalFile || !originalImage) {
-      infoText.textContent = '👉 Upload a picture first to try Magic AI Cutout!';
-      return;
-    }
+    if (!uploadedFile || isProcessing) return;
 
-    const selectedModel = aiModelSelect.value as 'isnet_quint8' | 'isnet_fp16';
+    isProcessing = true;
     btnAi.disabled = true;
-    aiModelSelect.disabled = true;
-    btnAi.textContent = '✨ Working Magic...';
+    btnPng.disabled = true;
+    btnUploadAnother.disabled = true;
+    btnAi.textContent = '✨ Removing Background...';
+    stateBadge.textContent = 'Working Magic...';
+
     aiProgressWrap.classList.remove('hidden');
-    aiProgressLabel.textContent = 'Waking up Magic AI...';
+    aiProgressLabel.textContent = 'Loading AI helper...';
     aiProgressPct.textContent = '0%';
     aiProgressBar.style.width = '5%';
     aiProgressDetail.textContent = 'Getting ready right inside your browser';
-    infoText.textContent = '🤖 Magic AI is cutting out your sprite! Hang tight...';
+    infoText.textContent = '🤖 Removing the background... hang tight!';
 
     try {
       const { removeBackground } = await import('@imgly/background-removal');
 
-      const resultBlob = await removeBackground(originalFile, {
-        model: selectedModel,
+      const resultBlob = await removeBackground(uploadedFile, {
+        model: 'isnet_quint8',
         output: {
           format: 'image/png',
           quality: 1,
@@ -423,7 +266,7 @@ export function initSpriteCutout(): void {
           aiProgressBar.style.width = `${Math.max(5, pct)}%`;
 
           if (key.startsWith('fetch:')) {
-            aiProgressLabel.textContent = 'Loading Magic AI helper...';
+            aiProgressLabel.textContent = 'Downloading AI helper...';
             if (total > 100_000) {
               const curMb = (current / 1_000_000).toFixed(1);
               const totMb = (total / 1_000_000).toFixed(1);
@@ -444,42 +287,61 @@ export function initSpriteCutout(): void {
       const resultImg = new Image();
       resultImg.onload = () => {
         URL.revokeObjectURL(objUrl);
-        pushHistory();
-        canvas.width = resultImg.width;
-        canvas.height = resultImg.height;
-        ctx.clearRect(0, 0, resultImg.width, resultImg.height);
-        ctx.drawImage(resultImg, 0, 0);
-        updateBadges();
-        aiProgressLabel.textContent = '🎉 Magic AI Cutout Complete!';
+
+        // Draw raw cutout, then auto-trim transparent borders and fit Scratch HD max size (960 px)
+        const rawCanvas = document.createElement('canvas');
+        rawCanvas.width = resultImg.width;
+        rawCanvas.height = resultImg.height;
+        rawCanvas.getContext('2d')?.drawImage(resultImg, 0, 0);
+
+        const trimmed = buildTrimmedCanvas(rawCanvas, SCRATCH_HD_MAX_DIM);
+        canvas.width = trimmed.width;
+        canvas.height = trimmed.height;
+        ctx.clearRect(0, 0, trimmed.width, trimmed.height);
+        ctx.drawImage(trimmed, 0, 0);
+
+        hasCutoutResult = true;
+        btnPng.disabled = false;
+        dimBadge.textContent = `✨ Sprite Ready: ${trimmed.width} × ${trimmed.height} px`;
+        stateBadge.textContent = 'Step 3: Download PNG!';
+        aiProgressLabel.textContent = '🎉 Background Removed!';
         aiProgressPct.textContent = '100%';
         aiProgressBar.style.width = '100%';
-        aiProgressDetail.textContent = `Your sprite is ready (${resultImg.width} × ${resultImg.height} px)!`;
-        infoText.textContent = `🎉 Magic AI cutout complete (${resultImg.width} × ${resultImg.height} px)! Click Save PNG or Save HD SVG.`;
+        aiProgressDetail.textContent = `Auto-trimmed & sized for Scratch (${trimmed.width} × ${trimmed.height} px)`;
+        infoText.textContent = '🎉 Awesome! Your transparent sprite is ready—click "⬇️ Download PNG"!';
       };
       resultImg.src = objUrl;
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
-      aiProgressLabel.textContent = 'Oops! Magic AI hit a snag';
+      // Guard against stale chunk errors if an old tab was cached across deploys
+      if (/Failed to fetch dynamically imported module|Importing a module script failed/i.test(message)) {
+        if (!sessionStorage.getItem('bg_chunk_reloaded')) {
+          sessionStorage.setItem('bg_chunk_reloaded', '1');
+          window.location.reload();
+          return;
+        }
+      }
+      aiProgressLabel.textContent = 'Oops! Something went wrong';
       aiProgressDetail.textContent = message;
-      infoText.textContent = `Oops! Magic AI couldn't finish: ${message}`;
+      stateBadge.textContent = 'Try Again';
+      infoText.textContent = `Oops! Could not remove background: ${message}`;
     } finally {
-      btnAi.disabled = false;
-      aiModelSelect.disabled = false;
-      btnAi.textContent = '✨ Magic AI Cutout';
+      isProcessing = false;
+      btnAi.disabled = !uploadedFile;
+      btnUploadAnother.disabled = false;
+      btnAi.textContent = '✨ Remove Background';
     }
   });
 
-  function handleExport(format: 'png' | 'svg'): void {
-    if (!originalImage) {
-      infoText.textContent = '👉 Upload a picture first before saving!';
-      return;
-    }
-    const maxDim = parseInt(sizePreset.value, 10);
-    const trimmed = buildTrimmedCanvas(canvas, maxDim);
-    exportCanvasAsFormat(trimmed, format, 'scratch_sprite');
-    infoText.textContent = `✅ Saved ${format.toUpperCase()} (${trimmed.width} × ${trimmed.height} px) — trimmed and ready for Scratch!`;
-  }
+  btnPng.addEventListener('click', () => {
+    if (!hasCutoutResult || !canvas.width || !canvas.height) return;
+    exportCanvasAsFormat(canvas, 'png', 'scratch_sprite');
+    infoText.textContent = `✅ Downloaded scratch_sprite.png (${canvas.width} × ${canvas.height} px) — ready to upload into Scratch!`;
+  });
 
-  btnPng.addEventListener('click', () => handleExport('png'));
-  btnSvg.addEventListener('click', () => handleExport('svg'));
+  btnUploadAnother.addEventListener('click', () => {
+    if (isProcessing) return;
+    resetAll();
+    fileInput.click();
+  });
 }

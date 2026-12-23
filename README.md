@@ -4,23 +4,22 @@ A **100% client-side, zero-ad** static web application designed for **Scratch 3.
 
 ## Modules
 
-1. **01 · Sprite Cutout & Resize**
-   - Instant Canvas flood-fill **Magic Wand** + 4-corner auto-removal, undo history, and reset.
-   - **On-device AI Remove Background** powered by `@imgly/background-removal` (WebAssembly / WebGPU) with a live model download and inference progress bar.
-   - Automatic transparent margin trimming for clean Scratch centering, with `480 px`, `960 px`, and `Original` export presets as transparent **PNG** or **HD Vector SVG**.
+1. **✨ Background Remover**
+   - One-click **on-device AI Background Removal** powered by `@imgly/background-removal` (WebAssembly / WebGPU) with a live download and progress bar.
+   - Automatically trims empty transparent margins and resizes to fit Scratch 3.0 (`≤ 960 px`), exporting a ready-to-use transparent **PNG**.
 
-2. **02 · 8-bit SFX Generator**
+2. **🎵 Fun Sound**
    - Real-time Web Audio API synthesis (`Coin`, `Jump`, `Laser`, `Boom`, `Hit`, `PowerUp` presets + pitch jitter + live waveform monitor).
    - Exports 16-bit mono **WAV** files (`22.05 kHz`) ready to import and edit inside Scratch.
 
-3. **03 · Game Art Text**
+3. **🎨 Title Text**
    - Canvas2D multi-line title and HUD button generator with offline system font stacks, custom outline width, fill/outline colors, and 3D drop shadow.
    - Exports auto-trimmed transparent **PNG** or sharp **HD Vector SVG**.
 
-4. **04 · Sprite Sheet Cutter**
+4. **✂️ Sprite Cutter**
    - Live red grid preview by columns and rows, frame size telemetry, individual PNG downloads, and one-click **ZIP archive** export via `JSZip`.
 
-5. **05 · Audio Trimmer & MP3 Compressor**
+5. **🎧 Trim Music**
    - Pure local audio & video processing (`MP3`, `WAV`, `M4A`, `OGG`, plus `MP4`, `WebM`, `MOV` video audio extraction) decoded and trimmed via Web Audio API with a visual trim waveform and audio preview.
    - Encodes in-browser to **128 kbps MP3** via `@breezystack/lamejs`, automatically stepping down to **96 kbps** or **64 kbps** if the output exceeds **9.5 MB** so projects always stay safely under Scratch's 10 MB per-asset limit.
 
