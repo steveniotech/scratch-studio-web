@@ -23,6 +23,11 @@ A **100% client-side, zero-ad** static web application designed for **Scratch 3.
    - Pure local audio & video processing (`MP3`, `WAV`, `M4A`, `OGG`, plus `MP4`, `WebM`, `MOV` video audio extraction) decoded and trimmed via Web Audio API with a visual trim waveform and audio preview.
    - Encodes in-browser to **128 kbps MP3** via `@breezystack/lamejs`, automatically stepping down to **96 kbps** or **64 kbps** if the output exceeds **9.5 MB** so projects always stay safely under Scratch's 10 MB per-asset limit.
 
+6. **🌟 Sticker Maker**
+   - 36 built-in cute custom SVG stickers across 4 Scratch-friendly categories (Pets & Faces, Game Items, Speech & Comic, Food & Nature) plus custom image uploads.
+   - Add a white die-cut sticker border (adjustable thickness), soft drop shadow, fun top/bottom text, main color recoloring, and playful tilt.
+   - Exports auto-trimmed transparent **PNG** and crisp **Vector SVG** ready for Scratch.
+
 ## Tech Stack
 
 - **Vite** + **TypeScript** + **Tailwind CSS**

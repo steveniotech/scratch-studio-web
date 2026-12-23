@@ -9,6 +9,7 @@ import { initSfxGenerator, renderSfxGeneratorPanel } from './modules/sfxGenerato
 import { initArtText, renderArtTextPanel } from './modules/artText';
 import { initSpriteSheet, renderSpriteSheetPanel } from './modules/spriteSheet';
 import { initAudioTrimmer, renderAudioTrimmerPanel } from './modules/audioTrimmer';
+import { initStickerMaker, renderStickerMakerPanel } from './modules/stickerMaker';
 import { renderSticker, type StickerName } from './utils/stickers';
 
 // Auto-recover if a user had an older tab open before a fresh Netlify deploy
@@ -108,6 +109,21 @@ const TABS: TabDef[] = [
     cornerBottomLeft: 'cassetteTape',
     render: renderAudioTrimmerPanel,
   },
+  {
+    id: 'stickers',
+    emoji: '🌟',
+    label: 'Sticker Maker',
+    tooltip: 'Make & download cute stickers for your Scratch games!',
+    tooltipBg: '#ECFEFF',
+    tooltipBorder: '#00BCD4',
+    tooltipText: '#0E7490',
+    activeClass: 'bg-[#00BCD4] text-white border-[#0097A7] shadow-md shadow-[#00BCD4]/30',
+    idleClass: 'bg-white text-slate-700 border-[#A5F3FC] hover:bg-[#ECFEFF] hover:text-[#0E7490]',
+    cardBorderClass: 'border-[#67E8F9]',
+    cornerTopRight: 'smilingStar',
+    cornerBottomLeft: 'paintbrushSparkles',
+    render: renderStickerMakerPanel,
+  },
 ];
 
 function mountApp(): void {
@@ -175,19 +191,19 @@ function mountApp(): void {
       </div>
 
       <div class="relative z-10 mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-        <!-- Playful Scratch-Block Capsule Navigation -->
+        <!-- Playful Scratch-Block Capsule Navigation (6 Modules) -->
         <nav
           aria-label="Scratch toolkit tabs"
-          class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-5"
+          class="mb-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6"
         >
           ${TABS.map(
             (tab, index) => `
               <button
                 type="button"
                 data-tab-btn="${tab.id}"
-                class="btn-3d border-2 px-3 py-3 text-sm sm:text-base ${index === 0 ? tab.activeClass : tab.idleClass}"
+                class="btn-3d border-2 px-2.5 py-3 text-xs sm:text-sm ${index === 0 ? tab.activeClass : tab.idleClass}"
               >
-                <span class="text-lg leading-none" aria-hidden="true">${tab.emoji}</span>
+                <span class="text-base leading-none sm:text-lg" aria-hidden="true">${tab.emoji}</span>
                 <span>${tab.label}</span>
               </button>
             `,
@@ -324,7 +340,7 @@ function mountApp(): void {
       tabButtons.forEach((other) => {
         const otherDef = TABS.find((t) => t.id === other.dataset.tabBtn)!;
         const isActive = otherDef.id === targetId;
-        other.className = `btn-3d border-2 px-3 py-3 text-sm sm:text-base ${
+        other.className = `btn-3d border-2 px-2.5 py-3 text-xs sm:text-sm ${
           isActive ? otherDef.activeClass : otherDef.idleClass
         }`;
       });
@@ -348,12 +364,13 @@ function mountApp(): void {
     });
   });
 
-  // Initialize all five modules
+  // Initialize all six modules
   initSpriteCutout();
   initSfxGenerator();
   initArtText();
   initSpriteSheet();
   initAudioTrimmer();
+  initStickerMaker();
 }
 
 mountApp();
